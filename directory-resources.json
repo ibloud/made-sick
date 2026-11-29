@@ -318,7 +318,7 @@
       "recordType": "resource",
       "description": "A volunteer-run nonprofit platform where musicians and other audio creators can offer original recordings in exchange for donations to an artist-selected charity. Fans discover music while supporting a cause.",
       "url": "https://www.playitforward.com/",
-      "evidenceUrl": "https://www.playitforward.com/howitworks/",
+      "evidenceUrl": "https://www.playitforward.com/about",
       "tags": [
         "music",
         "original audio",
@@ -330,9 +330,9 @@
       "jurisdiction": "United States",
       "location": "",
       "reviewedOn": "2026-11-28",
-      "verification": "Official fundraiser instructions, FAQ and terms reviewed. The provider describes itself as a 501(c)(3) nonprofit; independent tax-status verification and a live fundraiser transaction were not performed. This is a charitable fundraising resource, not artist income or an affiliation with Loptr Lab’s Play It Forward project.",
+      "verification": "Based on the organization’s About page text supplied by the founder on 28 November 2026. The provider describes itself as a 501(c)(3) nonprofit; independent tax-status verification and a live fundraiser transaction were not performed. This is charitable fundraising, not artist income or an affiliation with Loptr Lab’s Play It Forward project.",
       "relationship": "Independent resource; no partnership or endorsement established",
-      "fees": "Provider states no platform share of donations; third-party card processing fees apply. Fans must meet the artist’s minimum donation.",
+      "fees": "The supplied About page states that approximately 2.5% in credit card processing fees is deducted from donations; confirm current terms.",
       "availability": "Public fundraiser instructions; account and charity eligibility subject to provider terms",
       "accessibility": "Accessibility not independently tested; ask about your specific needs",
       "practicalAction": "Choose an eligible registered charity and prepare original audio you have rights to distribute. Confirm recording and distribution permissions before submitting concert audio.",
@@ -353,6 +353,35 @@
           "url": "https://www.playitforward.com/terms"
         }
       ]
+    },
+    {
+      "id": "mood-events",
+      "name": "MOOD — Music of Our Desire",
+      "kind": "resource",
+      "recordType": "resource",
+      "description": "Discover concerts, club nights, festivals, local artists and music venues across participating cities. Explore cultural experiences, support local creative communities and connect with others through music.",
+      "url": "https://events.musicofourdesire.com/",
+      "evidenceUrl": "https://events.musicofourdesire.com/",
+      "tags": [
+        "music",
+        "culture",
+        "events",
+        "concerts",
+        "festivals",
+        "local venues",
+        "community",
+        "cinema"
+      ],
+      "jurisdiction": "",
+      "location": "",
+      "reviewedOn": "2026-11-28",
+      "verification": "Official city event directory and FAQ reviewed. The provider lists events in 19 countries, with coverage varying by city. Ticket sales may be handled by MOOD or linked official sellers. No individual event or booking was independently verified.",
+      "relationship": "Independent resource; no partnership or endorsement established",
+      "fees": "Browsing is publicly accessible; ticket prices and service fees vary by event. Check before purchase.",
+      "availability": "Public city listings; event availability and coverage vary",
+      "accessibility": "Accessibility varies by venue and event; contact the organizer about your specific needs. Website accessibility not independently tested.",
+      "practicalAction": "Choose a city and explore upcoming events. Confirm venue accessibility, event details and ticket terms before travelling. The provider offers its own cookie choices; Made-Sick does not process bookings.",
+      "actionLabel": "Explore events by city"
     },
     {
       "kind": "resource",
