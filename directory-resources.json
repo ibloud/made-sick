@@ -1297,6 +1297,54 @@
       "accessibility": "Ask the provider about access needs; facilities not independently assessed.",
       "practicalAction": "Confirm current services, costs, eligibility, professional qualifications and suitability directly with the provider and an appropriate healthcare professional. Not medical advice or emergency care.",
       "actionLabel": "Explore Breathe"
+    },
+    {
+      "id": "private-tools",
+      "name": "PrivateTools · creator utilities",
+      "kind": "resource",
+      "recordType": "resource",
+      "description": "Browser-based utilities for independent creators: MP3 tagging and audio trimming, manga panel preparation, image compression, caption timing and contrast checks. The catalogue also lists photo metadata removal and experimental local transcription.",
+      "url": "https://www.privatetools.in/tools",
+      "evidenceUrl": "https://www.privatetools.in/legal/privacy",
+      "tags": [
+        "creator tools",
+        "audio",
+        "music",
+        "video",
+        "manga",
+        "accessibility",
+        "privacy",
+        "metadata",
+        "captions"
+      ],
+      "jurisdiction": "",
+      "location": "",
+      "reviewedOn": "2026-12-08",
+      "verification": "Provider catalogue, indexed tool descriptions, homepage, privacy policy and terms reviewed. The current catalogue advertises 83 tools, but only an earlier 61-tool listing was readable in full. Local processing is a provider claim; anonymous usage analytics may be collected. Source repository and license were not independently accessible. File processing and network behavior have not been tested.",
+      "relationship": "Independent public resource; no partnership, endorsement or security certification established with Loptr Lab.",
+      "fees": "Advertised free, no account required; terms may change",
+      "availability": "Web catalogue accessible; individual tool operation not tested",
+      "accessibility": "iPad Safari, keyboard and VoiceOver not independently tested; contrast tools do not establish accessibility compliance.",
+      "practicalAction": "Use copies of your own non-sensitive media. Start with MP3 Tag Editor, Audio Trimmer, Manhwa & Webtoon Panel Cropper, Webtoon to PDF Merger, Image Compressor, Subtitle Shift & Cleaner, WCAG Contrast Checker and EXIF/GPS Data Wiper. Audio Transcriber is experimental: proofread output. Verify metadata removal and keep original master files. Do not use for confidential records until independently tested.",
+      "actionLabel": "Browse PrivateTools",
+      "detailLinks": [
+        {
+          "label": "Provider terms",
+          "url": "https://www.privatetools.in/legal/terms"
+        },
+        {
+          "label": "Manga panel cropper (tool documentation)",
+          "url": "https://privatetools.in/tools/image/manhwa-panel-cropper"
+        },
+        {
+          "label": "Webtoon to PDF (tool documentation)",
+          "url": "https://privatetools.in/tools/creator/manhwa-pdf-merger"
+        },
+        {
+          "label": "Audio silence remover (tool documentation)",
+          "url": "https://privatetools.in/tools/audio/remove-silence"
+        }
+      ]
     }
   ]
 }
