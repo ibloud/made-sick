@@ -1345,6 +1345,119 @@
           "url": "https://privatetools.in/tools/audio/remove-silence"
         }
       ]
+    },
+    {
+      "kind": "resource",
+      "recordType": "resource",
+      "jurisdiction": "",
+      "location": "",
+      "reviewedOn": "2026-12-08",
+      "relationship": "Independent public reference; no partnership or endorsement established with Loptr Lab.",
+      "id": "bring-the-noise",
+      "name": "Bring The Noise · Chuck D",
+      "description": "Chuck D launched this cultural media app in 2023 for film, art and music, with a focus on mature hip-hop audiences. It lists original music discovery, video posts, live streams, radio and community conversations.",
+      "url": "https://bringthenoiseapp.com/",
+      "evidenceUrl": "https://www.publicenemy.com/legacy",
+      "tags": [
+        "music",
+        "hip hop",
+        "film",
+        "art",
+        "livestream",
+        "creator discovery",
+        "Chuck D"
+      ],
+      "verification": "Public Enemy's official legacy page confirms Chuck D launched the app. Current US Apple and Google Play listings describe creator features. Apple lists BTN Development LLC; Google Play lists Nu Media Tech. Android developer disclosure reports possible collection of location and personal information and data not encrypted; iOS lists identity-linked contact, content, purchase and identifier data. No privacy or security audit performed.",
+      "fees": "Free download; in-app purchases and Android advertising listed",
+      "availability": "US iPhone and Android listings checked; 18+ on US Apple listing; account creation, uploads and payouts not tested",
+      "accessibility": "Apple lists no declared accessibility features; iPhone-designed, not native iPad; VoiceOver and Android accessibility not tested",
+      "practicalAction": "Explore public creator discovery and music sharing. Review rights, account permissions, moderation and payment terms before uploading; use only authorized public material, never confidential or health information. No guaranteed audience, earnings or distribution.",
+      "actionLabel": "Explore Bring The Noise",
+      "additionalLinks": [
+        {
+          "label": "Apple App Store",
+          "url": "https://apps.apple.com/us/app/bring-the-noise/id6443949742"
+        },
+        {
+          "label": "Google Play",
+          "url": "https://play.google.com/store/apps/details?hl=en_US&id=com.app.bringthenoiseapp"
+        }
+      ]
+    },
+    {
+      "kind": "resource",
+      "recordType": "resource",
+      "jurisdiction": "",
+      "location": "",
+      "reviewedOn": "2026-12-08",
+      "relationship": "Independent public reference; no partnership or endorsement established with Loptr Lab.",
+      "id": "rapstation-network",
+      "name": "RAPSTATION Network · Chuck D",
+      "description": "Chuck D's hip-hop radio and discovery platform highlights both independent and established artists through curated radio channels, news, charts and audiovisual programming.",
+      "url": "https://www.rstvapp.com/",
+      "evidenceUrl": "https://rapstation.com/chuckd",
+      "tags": [
+        "music discovery",
+        "radio",
+        "hip hop",
+        "independent artists",
+        "cultural preservation",
+        "Chuck D"
+      ],
+      "verification": "Chuck D's own RAPSTATION introduction documents the original platform; RSTV lists the current app and both US stores identify Nu Media Tech as developer. Google Play reports possible third-party sharing of location, app activity and device identifiers and data not encrypted; Apple declares identity-linked contact, content and identifier data. Not independently audited.",
+      "fees": "Free on US Apple listing; submission fees and commercial terms not verified",
+      "availability": "US iPhone, iPad and Android listings checked; Apple lists 18+ and iPadOS 17.6 or later; playback and artist submissions not tested",
+      "accessibility": "Designed for iPad per Apple; no declared accessibility features; VoiceOver and other access needs not independently tested",
+      "practicalAction": "Use as a discovery and editorial research resource. Check current submission rules, music rights and any licensing terms before sharing work. The related Rap Central Station magazine documents hip-hop history and artist perspectives; it is a publication, not a separate app.",
+      "actionLabel": "Explore RAPSTATION",
+      "additionalLinks": [
+        {
+          "label": "Apple App Store",
+          "url": "https://apps.apple.com/us/app/rapstation-network/id1446415284"
+        },
+        {
+          "label": "Google Play",
+          "url": "https://play.google.com/store/apps/details?id=com.app.rapstation"
+        }
+      ],
+      "detailLinks": [
+        {
+          "label": "Related Rap Central Station magazine",
+          "url": "https://rapcentralstation.net/magazine"
+        }
+      ]
+    },
+    {
+      "kind": "resource",
+      "recordType": "resource",
+      "jurisdiction": "",
+      "location": "",
+      "reviewedOn": "2026-12-08",
+      "relationship": "Independent public reference; no partnership or endorsement established with Loptr Lab.",
+      "id": "nu-media-tech",
+      "name": "Nu Media Tech · supported by Chuck D",
+      "description": "Marcel's community-oriented radio and live video platform. Chuck D publicly welcomed the technology in a 2020 interview tied to a RAPSTATION town hall; he is not identified as its founder.",
+      "url": "https://apps.apple.com/us/app/nu-media-tech/id1497547233",
+      "evidenceUrl": "https://www.washingtoninformer.com/former-radio-personality-creates-social-media-app-for-african-americans/",
+      "tags": [
+        "community media",
+        "radio",
+        "livestream",
+        "independent media",
+        "Chuck D"
+      ],
+      "verification": "May 1, 2020 Washington Informer/NNPA interview establishes Chuck D's public support for Marcel's invention, not ownership or a current endorsement of every Nu Media product. Current app listings advertise live radio, video and interviews. Both store listings declare no data collected; these are developer disclosures, not an independent audit. The monetization ambitions reported in 2020 have not been verified as current features.",
+      "fees": "Free on US Apple listing; monetization and commercial terms not verified",
+      "availability": "US iPhone, iPad and Android listings checked; streaming and call-in functionality not tested",
+      "accessibility": "Apple lists iPad support (iPadOS 15.6 or later) but no declared accessibility features; VoiceOver not tested",
+      "practicalAction": "Research community broadcasting and independent media models. Confirm current functionality, rights, privacy and any participation or payment conditions before engaging. No sensitive records or private disclosures.",
+      "actionLabel": "Apple App Store",
+      "additionalLinks": [
+        {
+          "label": "Google Play",
+          "url": "https://play.google.com/store/apps/details?hl=en_US&id=com.app.numedia"
+        }
+      ]
     }
   ]
 }
