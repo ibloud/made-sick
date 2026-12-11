@@ -1505,6 +1505,100 @@
           "url": "https://bsky.app/profile/screensouth.bsky.social"
         }
       ]
+    },
+    {
+      "kind": "resource",
+      "recordType": "resource",
+      "jurisdiction": "United Kingdom",
+      "location": "",
+      "reviewedOn": "2026-12-11",
+      "relationship": "Independent public resource; no partnership or endorsement established with Loptr Lab.",
+      "fees": "No fee stated for the linked public information",
+      "accessibility": "Website and submission forms not independently tested with VoiceOver.",
+      "id": "fanfair-alliance",
+      "name": "FanFair Alliance · fair ticket resale",
+      "description": "UK campaign against exploitative ticket resale, supporting consumer-friendly technology, capped resale and industry reform.",
+      "url": "https://fanfairalliance.org/",
+      "evidenceUrl": "https://fanfairalliance.org/have-your-say/",
+      "tags": [
+        "ticketing",
+        "consumer rights",
+        "audience advocacy",
+        "resale",
+        "live music"
+      ],
+      "verification": "Official website, Have Your Say and declaration reviewed December 11. Fan reports are moderated and may be published; they are not independently audited incidents. The declaration is voluntary; no signature or membership is claimed.",
+      "availability": "Public information and moderated story submission available; individual remedies or replacement tickets not guaranteed.",
+      "practicalAction": "Share firsthand ticket-touting experiences voluntarily; do not include minors’ details, health information, order numbers or other identifiers. For primary queue or payment errors, use the ticket provider's official complaint channel. Review the declaration before making organizational commitments.",
+      "actionLabel": "Explore FanFair",
+      "additionalLinks": [
+        {
+          "label": "Have Your Say",
+          "url": "https://fanfairalliance.org/have-your-say/"
+        },
+        {
+          "label": "Read the FanFair Declaration",
+          "url": "https://fanfairalliance.org/declaration/"
+        }
+      ],
+      "detailLinks": [
+        {
+          "label": "Three-point reform proposal",
+          "url": "https://fanfairalliance.org/fanfair-alliance-urges-3-pro-consumer-measures-to-end-mass-scale-ticket-touting/"
+        }
+      ]
+    },
+    {
+      "kind": "resource",
+      "recordType": "resource",
+      "jurisdiction": "United Kingdom",
+      "location": "",
+      "reviewedOn": "2026-12-11",
+      "relationship": "Independent public resource; no partnership or endorsement established with Loptr Lab.",
+      "fees": "No fee stated for the linked public information",
+      "accessibility": "Website and submission forms not independently tested with VoiceOver.",
+      "id": "music-fans-voice",
+      "name": "Music Fans’ Voice · audience representation",
+      "description": "UK audience research and published survey results to inform decisions on live music, ticketing, affordability and accessibility.",
+      "url": "https://musicfansvoice.uk/",
+      "evidenceUrl": "https://musicfansvoice.uk/",
+      "tags": [
+        "live music",
+        "audience voice",
+        "survey",
+        "ticketing",
+        "accessibility"
+      ],
+      "verification": "Official site links to the 2025 survey results and parliamentary fan-led review. This is a research and representation resource, not an individual complaint-resolution service.",
+      "availability": "Published results and review available; new survey intake not verified.",
+      "practicalAction": "Read the findings and follow the initiative; do not assume the previous survey is open. Use provider complaint routes for individual ticketing issues.",
+      "actionLabel": "Read audience research"
+    },
+    {
+      "kind": "resource",
+      "recordType": "resource",
+      "jurisdiction": "United Kingdom",
+      "location": "",
+      "reviewedOn": "2026-12-11",
+      "relationship": "Independent public resource; no partnership or endorsement established with Loptr Lab.",
+      "fees": "No fee stated for the linked public information",
+      "accessibility": "Website and submission forms not independently tested with VoiceOver.",
+      "id": "attitude-is-everything",
+      "name": "Attitude is Everything · accessible live events",
+      "description": "Feedback from disabled people about accessibility and inclusion helps identify common barriers and inform improvements across live events.",
+      "url": "https://attitudeiseverything.org.uk/audiences/share-your-feedback-with-us/",
+      "evidenceUrl": "https://attitudeiseverything.org.uk/audiences/share-your-feedback-with-us/",
+      "tags": [
+        "disability access",
+        "live music",
+        "accessibility",
+        "audience feedback",
+        "ticketing"
+      ],
+      "verification": "Official feedback page states that event-specific feedback is confidential and explicitly excludes individual casework, complaint investigation, representation and legal advice.",
+      "availability": "Separate Charter and non-Charter feedback routes advertised; no individual case resolution offered.",
+      "practicalAction": "Choose the relevant feedback route and share only information needed to describe barriers. Use the venue or provider's official accessibility and complaints contacts for individual remedies.",
+      "actionLabel": "Share accessibility feedback"
     }
   ]
 }
