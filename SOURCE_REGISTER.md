@@ -155,3 +155,77 @@ Creators and authorized representatives may request correction, narrower wording
 - **Directory state:** Independent educational resource in Tools & communities; not enrolled or an established partner.
 - **Interpretation:** The invitation to discuss environments and resource access is Made Sick’s editorial framing, not a statement of shared policy or organizational agreement.
 - **Boundary:** The organization’s homepage describes its hypotheses as requiring testing. The card does not establish proven social or health outcomes, medical authority, AT Protocol participation, affiliation, endorsement, or agreement with Loptr Lab’s economic mission. No third-party images or logos are reproduced.
+
+
+## Artist-rights and civic resources — 24 October 2026
+
+The five new entries in `directory-resources.json` were checked against provider/government pages, then rendered through the existing `scripts/build-resources.py` pipeline. Existing cards were inspected before additions; no matching entries were present.
+
+- The MLC: https://www.themlc.com/tools — musical-work data/claiming/matching tools; scope is U.S. digital mechanical royalties, not all rights or legal representation.
+- Musicians’ Union: https://musiciansunion.org.uk/contracts-and-agreements — UK contract guidance and examples; individual advice and membership eligibility require provider confirmation.
+- UK government: https://www.gov.uk/guidance/uk-voluntary-code-of-good-practice-on-transparency-in-music-streaming — voluntary streaming-transparency reference; not U.S. law or an adjudicated finding.
+- Artist Rights Alliance: https://artistrightsalliance.org/about_us — artist-led advocacy mission and Artists’ Bill of Rights; no project affiliation or endorsement established.
+- USAGov: https://www.usa.gov/elected-officials — elected-office contact routes; not a candidate directory or electoral recommendation.
+
+No provider was contacted, retained, credential-endorsed or enrolled. No user contract or financial record was collected. Public-source checks do not establish individual suitability, current appointment availability or accessibility acceptance.
+
+## Chris Tran career resource — review provenance, 5 November 2026
+
+The `chris-tran-career` record in `directory-resources.json` is the canonical
+resource; `scripts/build-resources.py` generates its existing directory card.
+Training links to that card rather than maintaining a second catalogue.
+
+Chris Tran is the author of the linked advice. The owner supplied a summary of
+the written edition “All five interviews came from referrals. Zero came from
+the 25 applications.” (26 August 2026), verified in the originating ChatGPT
+session. It describes one client's referral experience and advice to maintain
+professional relationships and share examples of work and problems solved.
+The text here is an original concise description, not a newsletter reproduction.
+The task/evidence exercise is Loptr Lab's own practical application.
+
+Owner-supplied destinations from that session: `https://christran.gg/`,
+`https://www.linkedin.com/in/chrisltran/`,
+`https://www.linkedin.com/newsletters/gg-work-and-play-7099280685223313408/`,
+`https://christrancoach.substack.com`, and
+`https://www.linkedin.com/pulse/all-five-interviews-came-from-referrals-zero-25-chris-tran-iimuc`.
+Coaching uses Chris's homepage, not an invented booking URL. The owner described
+Career Sprint, Career Accelerator, Unstoppable Guild group coaching and
+consulting, with application/waiting-list links; pricing and present availability
+were not captured. Free advice and optional commercial coaching are distinct.
+
+Initial independent rechecking on 5 November 2026 was blocked: the environment's HTTP
+proxy was unreachable; these destinations are also absent from its permitted
+host list. The owner authorized use of the originating-session verification.
+No video was reviewed. No partnership, endorsement, affiliate arrangement,
+qualified lead, interview, placement or revenue is established. No approved
+aggregate analytics integration was found; outcome measurement remains unavailable.
+
+### Networked follow-up, 5 November 2026
+
+GitHub Actions run [42014928241](https://github.com/ibloud/made-sick/actions/runs/42014928241)
+retrieved the homepage, LinkedIn article, newsletter listing, profile and both
+Training page destinations with HTTP 200. The reviewer read their substantive
+excerpts, including the article’s former-colleague/reputation examples and the
+homepage’s free essays and four coaching/consulting offers. These support the
+original concise description and free/commercial distinctions. No client story,
+tracker total, offer, response time or hiring outcome was independently validated.
+
+The article identifies its newsletter as free and links the supplied Substack
+destination. Direct retrieval of that destination returned HTTP 403; its intended
+purpose is source-supported, but subscription access/completion remains unverified.
+The canonical Training HTML resolves, but the new evidence fragment exists only
+on the paired review branch until separately approved publication. The Vercel
+preview is a static review of paired source, not release of those canonical pages.
+
+The GitHub Actions environment installed dependencies and ran the required suites.
+Made-Sick’s 72 tests and generated-card check pass. Training’s typecheck passes;
+24 exercise tests fail on unchanged Not implemented stubs, explicitly allowed
+by its existing starter-state workflow. A green workflow is not 24 passing tests.
+The existing 16px directory overflow at 320px does not obstruct this path: the
+resource jump and every visible Chris-card action are reachable within x=42–278
+with horizontal scroll remaining zero. No stylesheet change was required.
+Physical iPad Safari and VoiceOver remain untested.
+
+## Pietro Impagliazzo — PACS, 25 November 2026
+
+Canonical resource: `pietro-pacs` in `directory-resources.json`. Public GitHub README, SPEC.md, bin/pacs and LICENSE reviewed through connected GitHub. MIT license confirmed; optional CLI needs Bash, ripgrep and yq. No linter execution, professional-services audit, accessibility acceptance or partnership claimed. Professional website supplied by owner; linked for discovery without relying on unverified service claims. The transmedia article and PACS0001 pilot are Loptr Lab’s own application. No third-party artwork, contact details, or new data capture added.
