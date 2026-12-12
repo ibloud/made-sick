@@ -1,3 +1,51 @@
+# Repository instruction entry — ibloud/made-sick
+
+Scope: this repository. Consent-first creator directory, public resource/story discovery and optional care prototypes; not a diagnosis or enrollment authority.
+
+Before work, explicitly read the [shared ecosystem instructions](https://github.com/ibloud/ibloud.github.io/blob/main/docs/ECOSYSTEM_INSTRUCTIONS.md)
+(or `docs/ECOSYSTEM_INSTRUCTIONS.md` in a locally available `ibloud/ibloud.github.io` checkout),
+then the local sources below and any applicable nested `AGENTS.md`.
+A link does not automatically load or inherit instructions. The shared instructions merged through
+portfolio PR #59. Read current main. If unavailable,
+identify the gap and stop only work dependent on it; do not fabricate its contents.
+Local security, privacy, canon, license, tests and release authority remain local.
+
+## Local essentials and sources
+
+Identity, authentication, field-specific verification, creator consent and directory participation are distinct. Preserve removal/revocation, private-message boundaries, opt-in embeds and non-clinical labels. One styles.css and existing hidden/consent states remain authoritative. Current-main preview-first requirements are retained below despite this older review branch.
+
+Read: [README.md](README.md), [brand-guidelines.md](brand-guidelines.md), [GOVERNANCE.md](GOVERNANCE.md), [PRIVACY.md](PRIVACY.md), [DISCLOSURE_STANDARD.md](DISCLOSURE_STANDARD.md).
+Inspect existing changes, open issues/PRs and unpublished work before creating a duplicate.
+Use the current contribution entry in README and the local contribution policy where present;
+record ideas as proposals, not automatic assignments. Identify exact source conflicts and
+preserve behavior; do not invent precedence or relax a hold.
+
+## Existing work
+
+Reuse [brand/instruction PR #68](https://github.com/ibloud/made-sick/pull/68). Security PR #64 and optional public-account suggestions #66 remain separate.
+
+## Checks and release boundary
+
+Commands confirmed in local scripts/configuration (not a claim of current passing results):
+
+- `cd tests && npm test`
+- `python3 scripts/build-resources.py --check`
+
+CNAME made-sick.org is configured; exact-commit Vercel preview required for participant-facing changes. Live current deployment unverified.
+No merge, deploy, release, DNS, authentication or infrastructure change is authorized
+by this instruction structure. Preserve existing palettes, symbols, stylesheet ownership,
+privacy and governance gates. Report committed documentation, checks, previews, merged
+source and observed live behavior separately. Automated checks do not establish physical
+iPad/Safari/VoiceOver acceptance. MCP tools do not automatically discover or enforce this file.
+
+No nested AGENTS.md was found in the inspected revision; add one only for materially different directory requirements.
+
+---
+
+## Retained project instructions
+
+Read [brand-guidelines.md](brand-guidelines.md) before any brand, copy, image or presentation change. This is the consolidated brand entry point; preserve source records and release gates.
+
 # Made Sick visual fixes
 
 Dominique has repeatedly requested consistent spacing. For visual changes, do not
@@ -27,6 +75,8 @@ embedded style blocks, inline style attributes or @import chains. Keep shared
 tokens and components authoritative; scope unique functional layouts by page
 class within the same stylesheet. Inspect each project before migrating it;
 this rule does not claim that other ecosystem repositories are already migrated.
+
+
 
 # Mandatory preview-first owner review
 
