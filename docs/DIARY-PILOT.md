@@ -1,5 +1,7 @@
 # Made Sick diary pilot — revised review draft
 
+> **12 December 2026 review.** The October dates below have passed. Retain the original itinerary and source dates as planning evidence. They do not confirm attendance, publication or consent. Any future use needs fresh event and access checks, owner approval, and the consent and privacy review below.
+
 Status: PR #43 is ready for review and documentation only. No diary, message, collection system or automation has been published. The supplied SuperMe.ai perspectives are a review brief, not evidence of artist, venue or reviewer endorsement. This file does not update the external note.
 
 ## Two questions

@@ -32,11 +32,11 @@ The repository contains `verified-profile.js`, a small state model that evaluate
 
 ## Stories and community resources
 
-[Stories](https://made-sick.org/stories.html) features a manually curated collection from the founder’s Made Sick pckt.blog publication, with topic filters and Load more. The homepage previews three articles. Direct links connect the publication and `@made-sick.org` on Bluesky. Five independent resource cards are labeled as unconfirmed partners. Other creators require per-story permission; enrollment is not publication permission. See [story sharing and removal](docs/STORY_SHARING.md). Automatic feed indexing and cross-posting remain unimplemented.
+[Stories](https://made-sick.org/stories.html) features a manually curated collection from the founder’s Made Sick pckt.blog publication, with topic filters and Load more. The homepage previews three articles. Direct links connect the publication and `@made-sick.org` on Bluesky. Six independent resource cards are labeled as unconfirmed partners or educational references, including The Venus Project as an Ideas & Systems resource. Other creators require per-story permission; enrollment is not publication permission. See [story sharing and removal](docs/STORY_SHARING.md). Automatic feed indexing and cross-posting remain unimplemented.
 
 ## Story Finder
 
-[Story Finder](https://made-sick.org/story-finder.html) is a device-local research interface for people who use a public Bluesky feed as a diary, notebook, or distributed story archive. It resolves a public AT Protocol handle, loads the author's feed in chronological pages of up to 100 posts, and provides local text, exact-phrase, date, reply, repost, and link filters.
+[Story Finder](https://made-sick.org/story-finder.html) is a device-local research interface for people who use public AT Protocol posts as a diary, notebook, or distributed story archive. It resolves a public AT Protocol handle through Bluesky’s public API, loads the author's feed in chronological pages of up to 100 posts, and provides local text, exact-phrase, date, reply, repost, and link filters.
 
 Selected posts can be exported as a creator-controlled JSON research ledger containing source URLs, timestamps, AT URIs, and text. The tool requires no Bluesky password or sign-in and does not read DMs, likes, private records, or other accounts' timelines. Search terms, loaded feed data, and selections are not sent to Made Sick or persisted by default. Export is not publication consent or directory enrollment.
 
@@ -86,3 +86,11 @@ See [GOVERNANCE.md](GOVERNANCE.md), [DISCLOSURE_STANDARD.md](DISCLOSURE_STANDARD
 ## Participant join
 
 The live join path is [`join.html`](join.html). It supports existing AT Protocol identities and provider-side account creation, then requires explicit directory consent before writing `org.made-sick.participant` to the participant's own repository. The OAuth client requests only the participant collection's create/update/delete permission in addition to the required `atproto` scope. Withdrawal deletes that record. See [docs/ATPROTO_JOIN.md](docs/ATPROTO_JOIN.md).
+
+## Travelling bard review proposal
+
+[Travelling bard · possible 2027–28 pitch](bard-tour.html) is Dominique / Loptr Lab’s independent, AI-assisted proposal for Ren’s optional review. No agreement, tour booking, guest or sponsorship is confirmed. Ren has no obligation to participate; execution requires his affirmative agreement and complete control. The static page separates historical evidence from proposals and financial estimates. It adds no enrollment, contact, payments or broadcast service. See [review and provenance notes](docs/BARD_TOUR_PITCH.md).
+
+## Published work on Sifa
+
+The Stories page includes an explicit, read-only Standard.site document lookup and links to pckt.blog publishing and Sifa. It reuses existing creator-owned records rather than adding a custom Made Sick publishing collection. Schema support, live retrieval evidence, and remaining release checks are documented in [Sifa published work](docs/SIFA_PUBLISHED_WORK.md). A record found here is not proof of its display on Sifa.

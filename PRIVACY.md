@@ -50,3 +50,8 @@ Do not copy handles, message text, personal details or identifiable quotations i
 Matched-return measurement or a solver list would require a separately approved purpose, minimum fields, storage, responsible owner, consent process and enforceable deletion procedure before collection. A no-list tally must not be described as that measurement.
 
 This document is a product-design baseline, not a final privacy policy. A production launch requires jurisdiction-specific privacy and platform counsel.
+
+## Made Sick account hosting — 7 October 2026
+
+The @made-sick.org account is hosted on Eurosky; account, website, participant PDS and AppView boundaries are recorded in the [canonical ecosystem hosting note](https://github.com/ibloud/ibloud.github.io/blob/main/docs/ECOSYSTEM_ARCHITECTURE.md#made-sick-account-hosting--7-october-2026), including PLC evidence and the dated policy baseline.
+
