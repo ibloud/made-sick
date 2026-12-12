@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<link rel="stylesheet" href="styles.css?v=20261107-directory-cards">
+<link rel="stylesheet" href="styles.css?v=20261212-account-picker">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 
@@ -32,13 +32,13 @@
 <p class="eyebrow">Public archive · device-local review</p>
 <h1>Find the story in your feed.</h1>
 <p class="lede">Story Finder retrieves one author’s public AT Protocol posts from their public repository or Bluesky’s AppView, then searches the posts already loaded in this browser. It is designed for people who use social media as a diary, notebook, or distributed story archive.</p>
-<p class="notice"><strong>Privacy boundary:</strong> no password, Bluesky sign-in, DMs, likes, private data, analytics, or server-side archive. Your search terms and selections stay in this tab. A public post is never added to Made Sick without human review and consent.</p>
+<p class="notice"><strong>Privacy boundary:</strong> no password, Bluesky sign-in, DMs, likes, private data, analytics, or server-side archive. Account-name prefixes go to Bluesky for suggestions. Public search requests use the selected service. A public post is never added to Made Sick without human review and consent.</p>
 </section>
 <section class="panel" id="finder" aria-labelledby="finder-title">
 <p class="eyebrow">Step 1 · choose an archive</p><h2 id="finder-title">Load public posts</h2>
 <form id="search-form">
 <div class="row">
-<label>AT Protocol handle or DID<span>A public handle or DID, such as ibloud.xyz. No sign-in required.</span><input id="handle" name="handle" type="text" value="ibloud.xyz" autocomplete="off" required></label>
+<label>AT Protocol handle or DID<span>A public handle or DID, such as ibloud.xyz. No sign-in required.</span><input id="handle" data-atproto-account name="handle" type="text" value="ibloud.xyz" autocomplete="off" required></label>
 <label>Retrieval source<select id="retrieval-source"><option value="appview">Bluesky AppView (hydrated feed)</option><option value="pds">Public PDS repository (historical records)</option><option value="bsky-entryway">Bluesky entryway repository relay</option></select></label>
 <label>From date<span>Optional</span><input id="date-from" name="from" type="date"></label>
 <label>Through date<span>Optional</span><input id="date-to" name="to" type="date"></label>
@@ -241,6 +241,7 @@ $("jetstream-stop").addEventListener("click",()=>{liveState.controller?.stop();l
 $("jetstream-clear").addEventListener("click",()=>{liveState.controller?.stop();liveState.running=false;liveState.items=[];liveState.seen.clear();$("jetstream-start").disabled=false;$("jetstream-stop").disabled=true;renderLive();liveStatus.textContent="Live results cleared from this tab."});
 $("jetstream-export").addEventListener("click",()=>{const payload={schemaVersion:1,source:"Bluesky Jetstream live stream",exportedAt:new Date().toISOString(),notice:"Live public records captured in this browser session. Not historical coverage or publication consent.",posts:liveState.items.map(item=>({uri:item.post.uri,cid:item.post.cid,authorDid:item.post.author.did,createdAt:item.post.record.createdAt,text:item.post.record.text,url:"https://bsky.app/profile/"+encodeURIComponent(item.post.author.did)+"/post/"+encodeURIComponent(item.post.uri.split("/").pop())}))};const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="made-sick-jetstream-live-"+new Date().toISOString().slice(0,10)+".json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);liveStatus.textContent=payload.posts.length+" live posts exported to your device."});
 </script>
+<script src="shared/atproto-account.js?v=2"></script>
 </body>
 </html>
 
