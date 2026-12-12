@@ -113,3 +113,9 @@ for (const consent of [[false, false], [true, false], [false, true], [true, true
     } finally { win.close(); }
   });
 }
+
+test('privacy notice describes the query-free PIXIE handoff', () => {
+  const policy = fs.readFileSync(path.join(root, 'privacy.html'), 'utf8');
+  assert.match(policy, /Opening PIXIE OS sends no participant identity/);
+  assert.doesNotMatch(policy, /link into PIXIE OS includes your DID/);
+});
