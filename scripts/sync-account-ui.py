@@ -15,13 +15,13 @@ for target in targets:
     if target == source:
         dest, sheets = source / 'shared', ['styles.css']
     elif (target / 'app/companion.tsx').is_file():
-        dest, sheets = target / 'public/shared', ['app/globals.css']
+        dest, sheets = target / 'public/shared', []
     elif (target / 'creator.js').is_file():
-        dest, sheets = target / 'shared', ['creator.css', 'styles.css']
+        dest, sheets = target / 'shared', ['styles.css']
     else:
         raise SystemExit(f'Not a recognized existing application checkout: {target}')
     if not check: dest.mkdir(parents=True, exist_ok=True)
-    for name in ('atproto-account.js', 'atproto-sign-in.js'):
+    for name in ('atproto-account.js',):
         original = (source / 'shared' / name).read_text()
         if check:
             if (dest / name).read_text() != original: raise SystemExit(f'Account script drift: {dest/name}')
@@ -33,12 +33,8 @@ for target in targets:
             if css not in current: raise SystemExit(f'Account style drift: {path}')
         else:
             before, marker, rest = current.partition(start)
-            if marker:
-                # The initial rollout has no closing marker yet; preserve project overrides.
-                if end in rest: after = rest.split(end,1)[1].lstrip('\n')
-                else:
-                    tail = rest.split('@media(forced-colors:active)',1)
-                    after = tail[1].split('\n',1)[1] if len(tail)>1 and '\n' in tail[1] else ''
-            else: after = ''
-            path.write_text((before.rstrip()+'\n\n'+css+'\n'+after).rstrip()+'\n')
+            if marker and end not in rest:
+                raise SystemExit(f'Incomplete account style markers: {path}')
+            after = rest.partition(end)[2] if marker else ''
+            path.write_text(before.rstrip()+'\n\n'+css.rstrip()+after.rstrip()+'\n')
 print('Account assets match the canonical source.' if check else 'Account assets synchronized.')

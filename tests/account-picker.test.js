@@ -6,7 +6,7 @@ const path = require('node:path');
 const {JSDOM} = require('jsdom');
 const root = path.resolve(__dirname,'..');
 const picker = fs.readFileSync(path.join(root,'shared/atproto-account.js'),'utf8');
-const signin = fs.readFileSync(path.join(root,'shared/atproto-sign-in.js'),'utf8');
+const signin = fs.readFileSync(path.join(root,'tests/legacy-signin.fixture.txt'),'utf8');
 const wait = () => new Promise(resolve => setTimeout(resolve,20));
 const actor = (handle='made-sick.org',name='Made Sick') => ({did:'did:plc:fixture',handle,displayName:name});
 function setup(fetcher = async () => ({ok:true,json:async()=>({actors:[actor()]})})) {
