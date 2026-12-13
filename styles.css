@@ -1726,3 +1726,13 @@ body.made-sick-site main p.lede{width:auto;max-width:none}
 .made-sick-site .directory-card details[open]>:not(summary){margin-top:.85rem}
 .made-sick-site .directory-card .card-actions{display:grid;gap:.4rem;margin-top:auto;padding-top:.75rem;border-top:1px solid var(--surface-border)}
 .made-sick-site .directory-card .card-actions>a{min-height:48px;display:flex;align-items:center;gap:.35rem;overflow-wrap:anywhere}
+
+/* Directory resource categories share the existing responsive card grid and buttons. */
+.made-sick-site.page-directory .resource-section{margin-block:2rem;scroll-margin-top:1rem}
+.made-sick-site.page-directory .resource-category{margin-block:2rem;scroll-margin-top:1rem}
+.made-sick-site.page-directory .resource-category>h4{font:750 1.25rem/1.35 system-ui,sans-serif;margin:0 0 1rem}
+.made-sick-site.page-directory .resource-section>.cards{margin-top:1rem}
+.made-sick-site.page-directory .resource-section>p{margin-block:1rem}
+.made-sick-site.page-directory .resource-jump-links{margin-block:1rem;gap:.75rem}
+.made-sick-site.page-directory .resource-jump-links>a{min-height:44px;max-width:100%;white-space:normal;overflow-wrap:anywhere;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.made-sick-site .directory-card :is(h4,h5){font:750 1.25rem/1.35 system-ui,sans-serif;margin:0;overflow-wrap:anywhere}
