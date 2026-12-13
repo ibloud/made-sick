@@ -48,3 +48,16 @@ test('resource contract and visible cards stay aligned without enrolling profess
  for(const r of data.resources){const card=doc.getElementById('resource-'+r.id);assert.ok(card);assert.ok(card.textContent.includes(r.name));assert.ok(card.textContent.includes(r.verification));assert.ok([...card.querySelectorAll('a')].some(a=>a.href===r.evidenceUrl));assert.match(r.relationship,/no partnership|Not a confirmed partner/i);assert.equal(new URL(r.url).protocol,'https:');}
  const law=data.resources.find(r=>r.id==='smb-music');assert.equal(law.location,'London');assert.match(law.verification,/require separate checks/);
 });
+
+test('community action opens its own grouped cards rather than an inline link wall',()=>{
+ const d=new JSDOM(read('directory.html')).window.document;
+ const data=JSON.parse(read('directory-resources.json')).resources;
+ const action=d.querySelector('#community-action');
+ assert.equal(action.querySelectorAll('article').length,data.filter(r=>r.tags.includes('community action')).length);
+ assert.equal(action.querySelectorAll('nav a').length,4);
+ assert.equal(action.querySelectorAll('.resource-category').length,3);
+ assert.equal(action.querySelectorAll('p a[href^="#resource-"]').length,0);
+ for(const a of action.querySelectorAll('nav a'))assert.ok(d.querySelector(a.getAttribute('href')));
+ assert.equal(d.querySelector('#other-resources').querySelectorAll('article').length,data.filter(r=>!r.tags.includes('community action')).length);
+ assert.equal(d.querySelectorAll('#community-action').length,1);
+});
