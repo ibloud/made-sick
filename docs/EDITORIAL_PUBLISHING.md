@@ -26,3 +26,13 @@ The contributor program links CNN Academy's public ethics syllabus as independen
 context. The full course was not reviewed; there is no CNN partnership, accreditation,
 credential, curriculum reproduction or booked mentoring program. Existing governance,
 privacy and disclosure standards remain in force.
+
+## Expanded reference review — December 15, 2026
+
+CNN remains optional. Substantive sources retrieved: Ground News rating-system methodology;
+IFJ Global Charter PDF; NUJ UK/Ireland code; CPJ Safety Kit. These are different kinds
+of reference, not ranked courses or evidence of provider affiliation. Ground News
+outlet-level, US-frame limits are explicit. New privacy/safety procedures are Made Sick
+requirements, not quotations or claims of course completion. No current fees or credentials
+are asserted. EJN, SPJ, Dart and South African Press Council retrieval attempts did not
+provide usable full sources in this review; they were not added as verified references.
