@@ -35,3 +35,11 @@ test('lead paragraphs use the full container through the loaded CSS cascade', ()
     dom.window.close();
   }
 });
+
+test('shared cascade preserves focus and uses one stylesheet cache version', () => {
+  const css = fs.readFileSync(path.join(root, 'styles.css'), 'utf8');
+  assert.doesNotMatch(css, /outline:\s*none\s*!important/);
+  assert.doesNotMatch(css, /#2659ad/i);
+  const versions = new Set(files.map(file => new JSDOM(fs.readFileSync(path.join(root,file),'utf8')).window.document.querySelector('link[rel="stylesheet"]').getAttribute('href')));
+  assert.equal(versions.size, 1, 'all pages must use the same authoritative stylesheet version');
+});

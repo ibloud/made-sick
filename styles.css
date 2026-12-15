@@ -840,8 +840,8 @@ button.button:active {
 .session-fields input:focus,
 .session-fields textarea:focus,
 .pixie-checkin input:focus {
-  box-shadow: var(--shadow-small) !important;
-  outline: none !important;
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
 }
 
 .pilot-actions {
@@ -1262,10 +1262,10 @@ button.button:active {
 :where(body.page-stories,body.page-index) #story-filters[hidden],
 :where(body.page-stories,body.page-index) #load-stories[hidden]{display:none!important}:where(body.page-stories,body.page-index) .story-card a:focus-visible,
 :where(body.page-stories,body.page-index) #story-filters button:focus-visible,
-:where(body.page-stories,body.page-index) #load-stories:focus-visible{outline:3px solid #2659ad;outline-offset:4px}:where(body.page-stories,body.page-index) #load-stories{margin-top:1rem}@media(max-width:1000px){:where(body.page-stories,body.page-index) .story-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){:where(body.page-stories,body.page-index) .story-grid{grid-template-columns:1fr}}
+:where(body.page-stories,body.page-index) #load-stories:focus-visible{outline:3px solid var(--focus);outline-offset:4px}:where(body.page-stories,body.page-index) #load-stories{margin-top:1rem}@media(max-width:1000px){:where(body.page-stories,body.page-index) .story-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){:where(body.page-stories,body.page-index) .story-grid{grid-template-columns:1fr}}
 
 :where(body.page-stories,body.page-index) #work-form{display:grid;gap:.75rem;max-width:42rem;margin:1.5rem 0}:where(body.page-stories,body.page-index) #work-form label{font-weight:800}:where(body.page-stories,body.page-index) #work-handle{font:inherit;padding:.8rem;border:2px solid var(--ink);width:100%;min-width:0}:where(body.page-stories,body.page-index) #work-list{display:grid;gap:1rem;margin:1rem 0}:where(body.page-stories,body.page-index) .work-card{border:2px solid var(--ink);padding:1rem;min-width:0}:where(body.page-stories,body.page-index) .work-card h3{margin-top:0;overflow-wrap:anywhere}:where(body.page-stories,body.page-index) .work-uri{font: .85rem/1.5 monospace;overflow-wrap:anywhere}:where(body.page-stories,body.page-index) #work-more[hidden],
-:where(body.page-stories,body.page-index) #work-sifa[hidden]{display:none!important}:where(body.page-stories,body.page-index) #published-work :is(input,button,a):focus-visible{outline:3px solid #2659ad;outline-offset:4px}
+:where(body.page-stories,body.page-index) #work-sifa[hidden]{display:none!important}:where(body.page-stories,body.page-index) #published-work :is(input,button,a):focus-visible{outline:3px solid var(--focus);outline-offset:4px}
 
 /* Page rhythm: the shared reset removes default paragraph and list spacing. */
 :where(body.page-stories,body.page-index) #stories-main>.system {
@@ -1389,7 +1389,7 @@ button.button:active {
       font-family: var(--font-mono);
       font-size: clamp(1.8rem, 5vw, 3.5rem);
       font-weight: 900;
-      color: var(--red) !important;
+      color: var(--acid);
       margin: 1.5rem 0;
     }
     :where(body.page-future-vision) .origin-note {
@@ -1642,7 +1642,6 @@ body.made-sick-site{--mono:ui-monospace,monospace;--sans:system-ui,sans-serif;--
 .made-sick-site .join-card{max-width:60rem;padding:clamp(1rem,3vw,2rem)}
 .made-sick-site .join-explainer{margin-top:2.5rem}
 .made-sick-site :is(.vision-hero,.vision-section,.origin-card){padding:clamp(1rem,3vw,2rem);margin-block:2.5rem}
-.made-sick-site .origin-question{color:var(--acid)!important}
 .made-sick-site .origin-card :is(h2,h3){color:var(--paper)}
 .made-sick-site .voting-box :is(h2,p,a){color:var(--paper)}
 .made-sick-site .voting-box .eyebrow{color:var(--acid)}
@@ -1729,10 +1728,11 @@ body.made-sick-site main p.lede{width:auto;max-width:none}
 
 /* Directory resource categories share the existing responsive card grid and buttons. */
 /* Journalist program: existing artwork and directory context, no new visual system. */
-.made-sick-site.page-journalism .policy-reading{max-width:var(--max-width)}
-.page-journalism .journalism-intro{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:2rem;align-items:center}
-.page-journalism .journalism-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:2rem;margin-top:2rem;align-items:start}
-.page-journalism .journalism-copy{min-width:0;max-width:72ch}
+.page-journalism .journalism-main{display:grid;gap:2rem}
+.page-journalism .journalism-intro{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:2rem;align-items:center}
+.page-journalism .journalism-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:2rem;align-items:start}
+.page-journalism .journalism-copy{min-width:0}
+.made-sick-site .reading-flow>h2:not(:first-child){margin-top:2rem}
 .page-journalism .journalism-art{margin:0;min-width:0;border:var(--line-thin);background:var(--surface-color)}
 .page-journalism .journalism-art img{display:block;width:100%;height:auto}
 .page-journalism .journalism-art figcaption{padding:.85rem;font-size:.9rem;line-height:1.55}
@@ -1748,3 +1748,18 @@ body.made-sick-site main p.lede{width:auto;max-width:none}
 .made-sick-site.page-directory .resource-jump-links{margin-block:1rem;gap:.75rem}
 .made-sick-site.page-directory .resource-jump-links>a{min-height:44px;max-width:100%;white-space:normal;overflow-wrap:anywhere;display:inline-flex;align-items:center;justify-content:center;text-align:center}
 .made-sick-site .directory-card :is(h4,h5){font:750 1.25rem/1.35 system-ui,sans-serif;margin:0;overflow-wrap:anywhere}
+
+/* Framing lab occupies the full page grid, not the narrow article column. */
+.page-journalism .framing-lab{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:2rem;align-items:start}
+.page-journalism .framing-copy{min-width:0}
+.page-journalism .framing-copy h2{margin-top:0}
+.page-journalism .framing-graphic{min-width:0;margin:0;padding:1.25rem;border:var(--line-thin);background:var(--surface-color)}
+.page-journalism .framing-graphic figcaption{font-size:1rem;line-height:1.5;margin-bottom:1rem}
+.page-journalism .framing-graphic figcaption strong{font-size:1.25rem}
+.page-journalism .frame-example{border-inline-start:5px solid var(--red);padding:.75rem;margin-top:.75rem;background:var(--paper)}
+.page-journalism .frame-example span{font-size:1rem;font-weight:750}
+.page-journalism .frame-example p{margin:.35rem 0 0;font-weight:700}
+.page-journalism .framing-graphic .frame-check{border-top:var(--line-thin);padding-top:1rem;font-weight:750}
+.page-journalism .framing-graphic .frame-limit{font-size:1rem}
+.page-journalism .journalism-following{max-width:72ch}
+@media(max-width:850px){.page-journalism .framing-lab{grid-template-columns:1fr}}
