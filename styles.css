@@ -1749,14 +1749,17 @@ body.made-sick-site main p.lede{width:auto;max-width:none}
 .made-sick-site.page-directory .resource-jump-links>a{min-height:44px;max-width:100%;white-space:normal;overflow-wrap:anywhere;display:inline-flex;align-items:center;justify-content:center;text-align:center}
 .made-sick-site .directory-card :is(h4,h5){font:750 1.25rem/1.35 system-ui,sans-serif;margin:0;overflow-wrap:anywhere}
 
-/* Text-based framing graphic: accessible without an image or color legend. */
-.page-journalism .framing-lab{display:flow-root}
-.page-journalism .framing-graphic{float:right;width:43%;max-width:19rem;margin:1rem 0 1.25rem 1.5rem;padding:1rem;border:2px solid var(--ink);background:var(--surface-color);color:var(--ink)}
-.page-journalism .framing-graphic figcaption{font-size:.9rem;line-height:1.5;margin-bottom:1rem}
+/* Framing lab occupies the full page grid, not the narrow article column. */
+.page-journalism .framing-lab{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:2rem;align-items:start;margin-block:2rem}
+.page-journalism .framing-copy{min-width:0}
+.page-journalism .framing-copy h2{margin-top:0}
+.page-journalism .framing-graphic{width:100%;margin:0;padding:1.25rem;border:var(--line-thin);background:var(--surface-color);color:var(--ink)}
+.page-journalism .framing-graphic figcaption{font-size:1rem;line-height:1.5;margin-bottom:1rem}
 .page-journalism .framing-graphic figcaption strong{font-size:1.25rem}
-.page-journalism .frame-example{border-inline-start:5px solid var(--red);padding:.65rem .75rem;margin-top:.75rem;background:var(--paper)}
-.page-journalism .frame-example span{font-size:.8rem;font-weight:750;text-transform:uppercase;letter-spacing:.04em}
+.page-journalism .frame-example{border-inline-start:5px solid var(--red);padding:.75rem;margin-top:.75rem;background:var(--paper)}
+.page-journalism .frame-example span{font-size:1rem;font-weight:750}
 .page-journalism .frame-example p{margin:.35rem 0 0;font-weight:700}
-.page-journalism .framing-graphic .frame-check{border-top:1px solid var(--ink);padding-top:.8rem;font-weight:750}
-.page-journalism .framing-graphic .frame-limit{font-size:.85rem}
-@media(max-width:1100px){.page-journalism .framing-graphic{float:none;width:100%;max-width:none;margin:1rem 0 1.5rem}}
+.page-journalism .framing-graphic .frame-check{border-top:var(--line-thin);padding-top:1rem;font-weight:750}
+.page-journalism .framing-graphic .frame-limit{font-size:1rem}
+.page-journalism .journalism-following{margin-inline:auto}
+@media(max-width:850px){.page-journalism .framing-lab{grid-template-columns:1fr}}
