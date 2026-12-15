@@ -17,4 +17,11 @@ test('journalist invitation preserves consent and newsroom independence boundari
   assert.match(html,/written approval/);
   assert.match(html,/not currently funded/);
   assert.match(html,/No sponsor may buy/);
+  assert.match(html,/ground\.news\/rating-system/);
+  assert.match(html,/U\.S\. political context/);
+  assert.match(html,/do not rate the bias of each individual article/);
+  assert.match(html,/Global Charter/);
+  assert.match(html,/UK and Ireland code/);
+  assert.match(html,/id="source-safety"/);
+  assert.match(html,/real-time locations/);
 });
