@@ -1728,6 +1728,18 @@ body.made-sick-site main p.lede{width:auto;max-width:none}
 .made-sick-site .directory-card .card-actions>a{min-height:48px;display:flex;align-items:center;gap:.35rem;overflow-wrap:anywhere}
 
 /* Directory resource categories share the existing responsive card grid and buttons. */
+/* Journalist program: existing artwork and directory context, no new visual system. */
+.made-sick-site.page-journalism .policy-reading{max-width:var(--max-width)}
+.page-journalism .journalism-intro{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:2rem;align-items:center}
+.page-journalism .journalism-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:2rem;margin-top:2rem;align-items:start}
+.page-journalism .journalism-copy{min-width:0;max-width:72ch}
+.page-journalism .journalism-art{margin:0;min-width:0;border:var(--line-thin);background:var(--surface-color)}
+.page-journalism .journalism-art img{display:block;width:100%;height:auto}
+.page-journalism .journalism-art figcaption{padding:.85rem;font-size:.9rem;line-height:1.55}
+.page-journalism .journalism-resources{display:grid;gap:1.25rem;min-width:0}
+.page-journalism .journalism-resources h2{margin:0}
+.page-journalism .journalism-resources .directory-card{padding:1.25rem}
+@media(max-width:850px){.page-journalism .journalism-intro,.page-journalism .journalism-layout{grid-template-columns:1fr}.page-journalism .journalism-resources{border-top:var(--line-thin);padding-top:1.5rem}}
 .made-sick-site.page-directory .resource-section{margin-block:2rem;scroll-margin-top:1rem}
 .made-sick-site.page-directory .resource-category{margin-block:2rem;scroll-margin-top:1rem}
 .made-sick-site.page-directory .resource-category>h4{font:750 1.25rem/1.35 system-ui,sans-serif;margin:0 0 1rem}
