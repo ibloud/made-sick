@@ -2,7 +2,7 @@ import { BrowserOAuthClient } from "https://esm.sh/@atproto/oauth-client-browser
 
 const CLIENT_ID = "https://made-sick.org/oauth-client-metadata.json";
 const COLLECTION = "org.made-sick.participant";
-const SCOPE = "atproto repo:org.made-sick.participant?action=read&action=create&action=update&action=delete";
+const SCOPE = "atproto repo:org.made-sick.participant?action=create&action=update&action=delete";
 const ENTRYWAY = "https://bsky.social";
 const PIXIE_OS = "https://holdings.loptrlab.com/";
 const ADMIN_HANDLE = "made-sick.org";
@@ -236,7 +236,7 @@ participantForm.addEventListener("submit", async (event) => {
     recordUri.textContent = saved.uri || "Participant record saved.";
     withdrawButton.hidden = false;
     configurePixieLink({ displayName, milestone });
-    status.textContent = "Participant record saved and active. You can now open PIXIE OS."; 
+    status.textContent = "Participant record saved and active. You can also open PIXIE OS using the link below."; 
   } catch (error) {
     showError(error);
   } finally {
