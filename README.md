@@ -32,6 +32,8 @@ The repository contains `verified-profile.js`, a small state model that evaluate
 
 ## Stories and community resources
 
+The [journalist contributor program](https://made-sick.org/journalism.html) provides an independent ethics practice and editorial-review framework. CNN Academy is an external learning reference, not a partner or accreditor. The [same-domain editorial RSS feed](https://made-sick.org/feed.xml) is initially empty; existing pckt.blog cards remain at their source. See [feed maintenance and Eurosky registration boundaries](docs/EDITORIAL_PUBLISHING.md). No Publisher approval or automatic posting is claimed.
+
 [Stories](https://made-sick.org/stories.html) features a manually curated collection from the founder’s Made Sick pckt.blog publication, with topic filters and Load more. The homepage previews three articles. Direct links connect the publication and `@made-sick.org` on Bluesky. Six independent resource cards are labeled as unconfirmed partners or educational references, including The Venus Project as an Ideas & Systems resource. Other creators require per-story permission; enrollment is not publication permission. See [story sharing and removal](docs/STORY_SHARING.md). Automatic feed indexing and cross-posting remain unimplemented.
 
 ## Story Finder
