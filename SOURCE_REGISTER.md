@@ -229,3 +229,14 @@ Physical iPad Safari and VoiceOver remain untested.
 ## Pietro Impagliazzo — PACS, 25 November 2026
 
 Canonical resource: `pietro-pacs` in `directory-resources.json`. Public GitHub README, SPEC.md, bin/pacs and LICENSE reviewed through connected GitHub. MIT license confirmed; optional CLI needs Bash, ripgrep and yq. No linter execution, professional-services audit, accessibility acceptance or partnership claimed. Professional website supplied by owner; linked for discovery without relying on unverified service claims. The transmedia article and PACS0001 pilot are Loptr Lab’s own application. No third-party artwork, contact details, or new data capture added.
+
+
+## Play It Forward reciprocal discovery links (December 16, 2026)
+
+- **Ren:** https://loptr-lab.github.io/pay-it-forward/tour-resilience/london/ and https://loptr-lab.github.io/pay-it-forward/press/#project-lyme — music, accessibility and public advocacy.
+- **Santa Salut:** https://loptr-lab.github.io/pay-it-forward/artists/santa-salut/ — existing public support record; no released collaboration or health designation inferred.
+- **SOFIA ISELLA:** https://loptr-lab.github.io/pay-it-forward/artists/sofia-isella/ — existing public recognition record; no released collaboration or health designation inferred.
+- **Lily Fangz:** official artist site https://www.planetfangz.org/ and official HALFWAYHOUSE release https://renmakesmusic.bandcamp.com/track/halfwayhouse support the public creative record. Directory reference, not an enrolled profile; no health designation. Independent discovery: https://loptr-lab.github.io/pay-it-forward/artists/lily-fangz/.
+- **Project Lyme:** official organization https://projectlyme.org/ and event archive https://projectlyme.org/event/projectlabcoat2025/. Independent public resource; no partnership or medical advice. Companion editorial feature: https://loptr-lab.github.io/pay-it-forward/press/#project-lyme.
+
+The reciprocal links are editorial references only; they do not authorize contact, enrollment, or publication of personal medical information. Keep the canonical artist media and professional contact records on Play It Forward rather than duplicating them here.
