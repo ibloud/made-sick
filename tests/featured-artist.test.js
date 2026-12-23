@@ -15,7 +15,11 @@ test('featured artist separates community, paid support, terms, and consent',()=
  assert.match(article.body.textContent,/not confirmed Loptr Lab partners/);
  assert.match(article.body.textContent,/No pay-to-play/);
  assert.match(article.body.textContent,/AI-assisted research and writing/);
- const player=article.querySelector('.field-note-art iframe');assert.equal(player.getAttribute('src'),'https://www.youtube-nocookie.com/embed/K3GQjjVlrF4');assert.ok(player.title);assert.ok(!player.getAttribute('src').includes('autoplay'));assert.ok(article.querySelector('a[href="https://www.youtube.com/watch?v=K3GQjjVlrF4"]'));assert.match(article.body.textContent,/Ivan Ev/);assert.ok(article.getElementById('press'));assert.ok(article.querySelector('a[href="https://50ways.loptrlab.com/concepts/charlie-growth-site.html"]'));
+ const gate=article.getElementById('artist-video-gate'); assert.ok(gate);
+ assert.equal(article.querySelector('.field-note-art iframe'),null,'no external player connected before consent');
+ const player=article.getElementById('artist-video-template').content.querySelector('iframe'); assert.equal(player.getAttribute('src'),'https://www.youtube-nocookie.com/embed/K3GQjjVlrF4'); assert.ok(player.title); assert.ok(!player.getAttribute('src').includes('autoplay'));
+ assert.ok(article.querySelector('a[href="https://www.youtube.com/watch?v=K3GQjjVlrF4"]'));assert.match(article.body.textContent,/Ivan Ev/);assert.ok(article.getElementById('press'));assert.ok(article.querySelector('a[href="https://50ways.loptrlab.com/concepts/charlie-growth-site.html"]'));
+ const runtime=new JSDOM(read(name),{runScripts:'outside-only'});runtime.window.eval(read('artist-video-consent.js'));const consent=runtime.window.document.getElementById('load-artist-video');assert.equal(consent.hidden,false);assert.equal(runtime.window.document.querySelector('.field-note-art iframe'),null);consent.click();assert.equal(runtime.window.document.querySelector('.field-note-art iframe').getAttribute('src'),'https://www.youtube-nocookie.com/embed/K3GQjjVlrF4');runtime.window.close();
  const directory=doc('directory.html'); const card=directory.getElementById('resource-gloomy-culture-artist-development');
  assert.ok(card);assert.ok(card.querySelector('a[href="'+name+'"]'));
  for(const f of ['field-notes.html','search.html'])assert.ok(doc(f).querySelector('a[href="'+name+'"]'));
