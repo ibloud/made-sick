@@ -55,7 +55,9 @@ test('field note routes opt into native appearance and accessible editorial artw
     if (file === 'field-notes-accessible-creative-filing.html') {
       const art = doc.querySelector('.field-note-hero img');
       assert.ok(art?.alt && art.width && art.height && fs.existsSync(path.join(root, art.getAttribute('src'))));
-      assert.ok(doc.querySelector('.field-note-contents'));
+      assert.ok(doc.querySelector('.field-note-layout > .field-note-contents'));
+      assert.ok(doc.querySelector('.field-note-layout > .field-note-reading'));
+      assert.ok(doc.querySelector('.field-note-reading #the-first-request-failed'));
     }
     dom.window.close();
   }

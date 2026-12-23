@@ -1768,17 +1768,23 @@ body.made-sick-site main p.lede{width:auto;max-width:none}
 /* Field notes: editorial introduction and native appearance. Other routes keep
    the shared light palette and permit Safari Adaptive Dark Mode to adapt it. */
 html.field-notes-document { color-scheme: light dark; background: #f4ebdd; }
-.made-sick-site.page-field-notes .field-note-hero { gap: clamp(1.5rem,3vw,2.6rem); align-items: center; margin-block-end: 2rem; }
+.made-sick-site.page-field-notes .field-note-hero { gap: clamp(1.5rem,3vw,2.6rem); align-items: start; margin-block-end: 2rem; }
 .made-sick-site.page-field-notes .field-note-hero h1 { max-width: none; }
+.made-sick-site.page-field-notes .field-note-hero > div > p:last-child { max-width: 82ch; }
 .made-sick-site.page-field-notes .field-note-art { max-width: 30rem; justify-self: end; }
-.made-sick-site.page-field-notes .field-note-article > :not(.field-note-hero) { max-width: 78ch; margin-inline: auto; }
+.made-sick-site.page-field-notes .field-note-layout { grid-template-columns: minmax(0,2fr) minmax(0,1fr); gap: clamp(1.5rem,3vw,2.6rem); align-items: start; }
+.made-sick-site.page-field-notes .field-note-reading { grid-column: 1; grid-row: 1; min-width: 0; max-width: 82ch; margin: 0; }
 .made-sick-site.page-field-notes .field-note-article { overflow-wrap: anywhere; }
-.made-sick-site.page-field-notes .field-note-contents { padding: 1rem clamp(1rem,3vw,1.5rem); background: var(--surface-color); border: var(--line-thin); margin-block: 0 2rem; }
+.made-sick-site.page-field-notes .field-note-contents { padding: 1rem clamp(1rem,3vw,1.5rem); background: var(--surface-color); border: var(--line-thin); margin-block: 0; grid-column: 2; grid-row: 1; min-width: 0; }
+.made-sick-site.page-field-notes .field-note-contents h2 { font: 750 1.25rem/1.35 system-ui,sans-serif; margin: 0 0 .75rem; }
 .made-sick-site.page-field-notes .field-note-contents a { text-underline-offset: .2em; }
-.made-sick-site.page-field-notes .field-note-article > :is(h2,h3) { margin-block-start: 2rem; }
-.made-sick-site.page-field-notes .field-note-article > :is(p,ol,ul,section) { margin-block-end: 1rem; }
+.made-sick-site.page-field-notes .field-note-reading > :is(h2,h3) { margin-block-start: 2rem; }
+.made-sick-site.page-field-notes .field-note-reading > h2:first-child { margin-block-start: 0; }
+.made-sick-site.page-field-notes .field-note-reading > :is(p,ol,ul,section) { margin-block-end: 1rem; }
 @media (max-width:850px) {
   .made-sick-site.page-field-notes .field-note-art { justify-self: start; width: min(100%,30rem); }
+  .made-sick-site.page-field-notes .field-note-layout { grid-template-columns: minmax(0,1fr); }
+  .made-sick-site.page-field-notes :is(.field-note-reading,.field-note-contents) { grid-column: auto; grid-row: auto; }
 }
 @media (prefers-color-scheme:dark) {
   html.field-notes-document { background: #191917; }
