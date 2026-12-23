@@ -1846,3 +1846,10 @@ html.field-notes-document { color-scheme: light dark; background: #f4ebdd; }
   .made-sick-site.page-journalism :is(.journalism-intro,.journalism-layout,.framing-lab) { grid-template-columns: minmax(0,1fr); }
   .made-sick-site.page-field-notes :is(.field-note-reading,.field-note-contents) { grid-column: auto; grid-row: auto; }
 }
+
+/* At narrow widths and enlarged text, allow wordmark and menu to wrap instead of clipping. */
+@media (max-width: 38rem) {
+  .made-sick-site.page-journalism .grouped-header { flex-wrap: wrap; }
+  .made-sick-site.page-journalism .grouped-header .wordmark { min-width: 0; flex-wrap: wrap; white-space: normal; overflow-wrap: anywhere; }
+  .made-sick-site.page-journalism .grouped-header .wordmark span { min-width: 0; }
+}
