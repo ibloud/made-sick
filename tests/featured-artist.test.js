@@ -15,7 +15,7 @@ test('featured artist separates community, paid support, terms, and consent',()=
  assert.match(article.body.textContent,/not confirmed Loptr Lab partners/);
  assert.match(article.body.textContent,/No pay-to-play/);
  assert.match(article.body.textContent,/AI-assisted research and writing/);
- const image=article.querySelector('.field-note-art img');assert.ok(image.alt);assert.ok(fs.existsSync(path.join(root,image.getAttribute('src'))));
+ const player=article.querySelector('.field-note-art iframe');assert.equal(player.getAttribute('src'),'https://www.youtube-nocookie.com/embed/K3GQjjVlrF4');assert.ok(player.title);assert.ok(!player.getAttribute('src').includes('autoplay'));assert.ok(article.querySelector('a[href="https://www.youtube.com/watch?v=K3GQjjVlrF4"]'));assert.match(article.body.textContent,/Ivan Ev/);assert.ok(article.getElementById('press'));assert.ok(article.querySelector('a[href="https://50ways.loptrlab.com/concepts/charlie-growth-site.html"]'));
  const directory=doc('directory.html'); const card=directory.getElementById('resource-gloomy-culture-artist-development');
  assert.ok(card);assert.ok(card.querySelector('a[href="'+name+'"]'));
  for(const f of ['field-notes.html','search.html'])assert.ok(doc(f).querySelector('a[href="'+name+'"]'));
