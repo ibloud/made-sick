@@ -43,3 +43,24 @@ test('shared cascade preserves focus and uses one stylesheet cache version', () 
   const versions = new Set(files.map(file => new JSDOM(fs.readFileSync(path.join(root,file),'utf8')).window.document.querySelector('link[rel="stylesheet"]').getAttribute('href')));
   assert.equal(versions.size, 1, 'all pages must use the same authoritative stylesheet version');
 });
+
+test('field note routes opt into native appearance and accessible editorial artwork only where supported', () => {
+  for (const file of files) {
+    const dom = new JSDOM(fs.readFileSync(path.join(root, file), 'utf8'));
+    const doc = dom.window.document;
+    const fieldNote = /^field-notes(?:-|\.)/.test(file);
+    assert.equal(doc.documentElement.classList.contains('field-notes-document'), fieldNote);
+    assert.equal(doc.body.classList.contains('page-field-notes'), fieldNote);
+    if (fieldNote) assert.equal(doc.querySelector('meta[name="color-scheme"]')?.content, 'light dark');
+    if (file === 'field-notes-accessible-creative-filing.html') {
+      const art = doc.querySelector('.field-note-hero img');
+      assert.ok(art?.alt && art.width && art.height && fs.existsSync(path.join(root, art.getAttribute('src'))));
+      assert.ok(doc.querySelector('.field-note-contents'));
+    }
+    dom.window.close();
+  }
+  const sheet = fs.readFileSync(path.join(root, 'styles.css'), 'utf8');
+  assert.match(sheet, /@media\s*\(prefers-color-scheme:dark\)/);
+  assert.match(sheet, /@media\s*\(prefers-contrast:more\)/);
+  assert.match(sheet, /@media\s*\(forced-colors:active\)/);
+});
