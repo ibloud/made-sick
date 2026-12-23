@@ -1,0 +1,24 @@
+'use strict';
+const test = require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs'); const path=require('node:path'); const {JSDOM}=require('jsdom');
+const root=path.resolve(__dirname,'..');
+const name='field-notes-call-me-karizma-gloom-rooms.html';
+const read = p=>fs.readFileSync(path.join(root,p),'utf8');
+const doc = s=>new JSDOM(read(s)).window.document;
+test('featured artist separates community, paid support, terms, and consent',()=>{
+ const article=doc(name);
+ assert.equal(article.querySelectorAll('link[rel="stylesheet"]').length,1);
+ assert.equal(article.querySelector('link[rel="canonical"]').href,'https://made-sick.org/'+name);
+ for(const url of ['https://outnw.me/callmekarizma','https://gloomrooms.callmekarizma.com/','https://gloomyculture.com/songreview','https://gloomyculture.com/packages','https://gloomyculture.com/terms'])assert.ok(article.querySelector('a[href="'+url+'"]'));
+ assert.match(article.body.textContent,/not verified production-specific channels/);
+ assert.match(article.body.textContent,/not confirmed Loptr Lab partners/);
+ assert.match(article.body.textContent,/No pay-to-play/);
+ assert.match(article.body.textContent,/AI-assisted research and writing/);
+ const image=article.querySelector('.field-note-art img');assert.ok(image.alt);assert.ok(fs.existsSync(path.join(root,image.getAttribute('src'))));
+ const directory=doc('directory.html'); const card=directory.getElementById('resource-gloomy-culture-artist-development');
+ assert.ok(card);assert.ok(card.querySelector('a[href="'+name+'"]'));
+ for(const f of ['field-notes.html','search.html'])assert.ok(doc(f).querySelector('a[href="'+name+'"]'));
+ assert.match(read('sitemap.xml'),new RegExp(name.replace('.','\\.')));
+ assert.match(read('feed.xml'),new RegExp(name.replace('.','\\.')));
+});
