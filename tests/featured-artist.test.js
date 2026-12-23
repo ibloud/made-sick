@@ -22,3 +22,5 @@ test('featured artist separates community, paid support, terms, and consent',()=
  assert.match(read('sitemap.xml'),new RegExp(name.replace('.','\\.')));
  assert.match(read('feed.xml'),new RegExp(name.replace('.','\\.')));
 });
+
+test('home rotates only second feature and retains the Venus Project in archive',()=>{const cards=[...doc('index.html').querySelectorAll('#stories .story-card')];assert.equal(cards.length,3);assert.match(cards[0].textContent,/People over profit/);assert.ok(cards[1].querySelector('a[href="'+name+'"]'));assert.match(cards[2].textContent,/Have You Noticed/);assert.ok(doc('stories.html').querySelector('a[href*="what-would-change-if-our-systems-made-room-for-us-v7sky0t"]'));assert.match(doc(name).body.textContent,/general lesson for independent creators/);});
