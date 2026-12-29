@@ -1,0 +1,126 @@
+name: Isolated editorial browser proof
+on:
+  push:
+    branches: ['qa/editorial-local-proof-20261229']
+permissions:
+  contents: read
+jobs:
+  browser-proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - case: aging
+            sha: 3b67e7aec45552f3f099b12be2e0e42b7aeb893c
+            pages: field-notes-aging-accessibility.html,field-notes.html,index.html
+          - case: artist
+            sha: 0b48008a6990e142eaf94daf01e7feb44446da91
+            pages: field-notes-call-me-karizma-gloom-rooms.html,field-notes.html,index.html,directory.html,search.html
+          - case: journalism
+            sha: 366ab88d93628d20e57a44b44b3452a0379a4c93
+            pages: journalism.html,field-notes.html,index.html
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install isolated browser test driver
+        run: |
+          mkdir -p "$RUNNER_TEMP/editorial-browser"
+          cd "$RUNNER_TEMP/editorial-browser"
+          npm install --no-audit --no-fund playwright
+          npx playwright install chromium --with-deps
+      - name: Test exact static tree with real Chromium
+        env:
+          CASE_NAME: ${{ matrix.case }}
+          PAGES: ${{ matrix.pages }}
+          EXACT_SHA: ${{ matrix.sha }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$EXACT_SHA"
+          python3 -m http.server 8765 --bind 127.0.0.1 > "$RUNNER_TEMP/editorial-server.log" 2>&1 &
+          mkdir -p "$RUNNER_TEMP/editorial-proof"
+          cat > "$RUNNER_TEMP/editorial-browser/proof.cjs" <<'JS'
+          const { chromium } = require('playwright');
+          const fs=require('node:fs');
+          const path=require('node:path');
+          const assert=require('node:assert/strict');
+          (async()=>{
+            const browser=await chromium.launch({headless:true});
+            const results=[];
+            const out=path.join(process.env.RUNNER_TEMP,'editorial-proof');
+            for (const route of process.env.PAGES.split(',')){
+              for (const width of [320,390,820,1440]){
+                for (const scale of [1,2]){
+                  const context=await browser.newContext({viewport:{width,height:900}});
+                  await context.route('**/*', r=>r.request().url().startsWith('http://127.0.0.1:8765/')?r.continue():r.abort());
+                  const page=await context.newPage();
+                  const response=await page.goto('http://127.0.0.1:8765/'+route,{waitUntil:'networkidle'});
+                  assert.equal(response.status(),200);
+                  await page.evaluate(scale=>{
+                    document.documentElement.style.fontSize=(16*scale)+'px';
+                  },scale);
+                  await page.evaluate(()=>document.fonts.ready);
+                  const info=await page.evaluate(()=>{
+                    const links=[...document.querySelectorAll('link[rel="stylesheet"]')];
+                    const heading=document.querySelector('main h1');
+                    return {width:innerWidth,scrollWidth:document.documentElement.scrollWidth,
+                      stylesheets:links.map(l=>l.getAttribute('href')),
+                      heading:heading?.innerText||null,
+                      headingPx:heading?getComputedStyle(heading).fontSize:null,
+                      bodyClass:document.body.className,
+                      localBrokenImages:[...document.images].filter(i=>i.complete&&i.naturalWidth===0&&new URL(i.src,location.href).origin===location.origin).map(i=>i.src),
+                      title:document.title};
+                  });
+                  assert.equal(info.stylesheets.length,1,route);
+                  assert.match(info.stylesheets[0],/^styles\.css\?v=/);
+                  assert.ok(info.bodyClass.includes('made-sick-site'));
+                  assert.ok(info.heading,route);
+                  assert.ok(info.scrollWidth<=width+1,JSON.stringify({route,width,scale,...info}));
+                  assert.equal(info.localBrokenImages.length,0,JSON.stringify(info.localBrokenImages));
+                  const primary=route.startsWith('field-notes-')||route==='journalism.html';
+                  if(primary&&((width===320&&scale===2)||(width===1440&&scale===1))){
+                    await page.screenshot({path:path.join(out,route+'-'+width+'-'+scale+'x.png')});
+                  }
+                  if(route==='field-notes-call-me-karizma-gloom-rooms.html'){
+                    assert.equal(await page.locator('iframe').count(),0);
+                    const button=page.locator('#load-artist-video');
+                    if(await button.count()){
+                      assert.ok(await button.isVisible());
+                      await button.click();
+                      assert.equal(await page.locator('iframe').count(),1);
+                    }
+                  }
+                  if(route==='journalism.html'){
+                    const details=page.locator('main details').first();
+                    if(await details.count()){
+                      const summary=details.locator('summary');
+                      await summary.focus();
+                      await page.keyboard.press('Enter');
+                      assert.equal(await details.getAttribute('open'),'');
+                    }
+                  }
+                  results.push({route,width,scale,...info});
+                  await context.close();
+                }
+              }
+            }
+            assert.ok(results.length>=24);
+            fs.writeFileSync(path.join(out,'results.json'),JSON.stringify({sha:process.env.EXACT_SHA,case:process.env.CASE_NAME,checks:results.length,results},null,2));
+            console.log('PASS exact tree',process.env.EXACT_SHA,results.length,'render configurations');
+            console.log(JSON.stringify(results.map(({route,width,scale,scrollWidth,headingPx})=>({route,width,scale,scrollWidth,headingPx}))));
+            await browser.close();
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+          node "$RUNNER_TEMP/editorial-browser/proof.cjs"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: editorial-browser-proof-${{ matrix.case }}
+          path: ${{ runner.temp }}/editorial-proof/
+          if-no-files-found: warn
+          retention-days: 14
