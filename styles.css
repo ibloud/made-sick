@@ -1730,7 +1730,7 @@ body.made-sick-site main p.lede{width:auto;max-width:none}
 /* Journalist program: existing artwork and directory context, no new visual system. */
 .page-journalism .journalism-main{display:grid;gap:2rem}
 .page-journalism .journalism-intro{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:2rem;align-items:center}
-.page-journalism .journalism-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:2rem;align-items:start}
+.page-journalism .journalism-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:2rem;align-items:start}
 .page-journalism .journalism-copy{min-width:0}
 .made-sick-site .reading-flow>h2:not(:first-child){margin-top:2rem}
 .page-journalism .journalism-art{margin:0;min-width:0;border:var(--line-thin);background:var(--surface-color)}
@@ -1739,6 +1739,7 @@ body.made-sick-site main p.lede{width:auto;max-width:none}
 .page-journalism .journalism-resources{display:grid;gap:1.25rem;min-width:0}
 .page-journalism .journalism-resources h2{margin:0}
 .page-journalism .journalism-resources .directory-card{padding:1.25rem}
+.page-journalism .journalism-resources .journalism-art{max-width:60rem}
 @media(max-width:850px){.page-journalism .journalism-intro,.page-journalism .journalism-layout{grid-template-columns:1fr}.page-journalism .journalism-resources{border-top:var(--line-thin);padding-top:1.5rem}}
 .made-sick-site.page-directory .resource-section{margin-block:2rem;scroll-margin-top:1rem}
 .made-sick-site.page-directory .resource-category{margin-block:2rem;scroll-margin-top:1rem}
@@ -1761,7 +1762,7 @@ body.made-sick-site main p.lede{width:auto;max-width:none}
 .page-journalism .frame-example p{margin:.35rem 0 0;font-weight:700}
 .page-journalism .framing-graphic .frame-check{border-top:var(--line-thin);padding-top:1rem;font-weight:750}
 .page-journalism .framing-graphic .frame-limit{font-size:1rem}
-.page-journalism .journalism-following{max-width:72ch}
+.page-journalism .journalism-following{max-width:none}
 @media(max-width:850px){.page-journalism .framing-lab{grid-template-columns:1fr}}
 
 
@@ -1772,11 +1773,12 @@ html.field-notes-document { color-scheme: light dark; background: #f4ebdd; }
 .made-sick-site.page-field-notes .field-note-hero h1 { max-width: none; }
 .made-sick-site.page-field-notes .field-note-hero > div > p:last-child { max-width: 82ch; }
 .made-sick-site.page-field-notes .field-note-art { max-width: 30rem; justify-self: end; }
-.made-sick-site.page-field-notes .field-note-layout { grid-template-columns: minmax(0,2fr) minmax(0,1fr); gap: clamp(1.5rem,3vw,2.6rem); align-items: start; }
-.made-sick-site.page-field-notes .field-note-reading { grid-column: 1; grid-row: 1; min-width: 0; max-width: 82ch; margin: 0; }
+.made-sick-site.page-field-notes .field-note-layout { grid-template-columns: minmax(0,1fr); gap: clamp(1.5rem,3vw,2.6rem); align-items: start; }
+.made-sick-site.page-field-notes .field-note-reading { grid-column: auto; grid-row: auto; min-width: 0; max-width: none; margin: 0; }
 .made-sick-site.page-field-notes .field-note-article { overflow-wrap: anywhere; }
-.made-sick-site.page-field-notes .field-note-contents { padding: 1rem clamp(1rem,3vw,1.5rem); background: var(--surface-color); border: var(--line-thin); margin-block: 0; grid-column: 2; grid-row: 1; min-width: 0; }
-.made-sick-site.page-field-notes .field-note-contents h2 { font: 750 1.25rem/1.35 system-ui,sans-serif; margin: 0 0 .75rem; }
+.made-sick-site.page-field-notes .field-note-contents { padding: 1rem clamp(1rem,3vw,1.5rem); background: var(--surface-color); border: var(--line-thin); margin-block: 0; grid-column: auto; grid-row: auto; min-width: 0; }
+.made-sick-site.page-field-notes .field-note-contents summary { cursor: pointer; min-height: 48px; align-content: center; font: 750 1.25rem/1.35 system-ui,sans-serif; }
+.made-sick-site.page-field-notes .field-note-contents details[open] ul { margin-block-start: .75rem; }
 .made-sick-site.page-field-notes .field-note-contents a { text-underline-offset: .2em; }
 .made-sick-site.page-field-notes .field-note-reading > :is(h2,h3) { margin-block-start: 2rem; }
 .made-sick-site.page-field-notes .field-note-reading > h2:first-child { margin-block-start: 0; }

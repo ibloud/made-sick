@@ -38,3 +38,22 @@ test('independent creator case study is an original discoverable field note, not
   assert.match(doc.body.textContent,/AI-assisted research and writing/);
   for(const pathname of ['field-notes.html','sitemap.xml','feed.xml']) assert.ok(fs.readFileSync(path.join(root,pathname),'utf8').includes(file),pathname);
 });
+
+test('Excellence editor review links are visible without announcing unpublished drafts', () => {
+ const index=new JSDOM(fs.readFileSync(path.join(root,'field-notes.html'),'utf8')).window.document;
+ const finder=new JSDOM(fs.readFileSync(path.join(root,'search.html'),'utf8')).window.document;
+ for(const file of ['field-notes-excellence-after-the-lesson.html','field-notes-excellence-program-lessons.html']){
+   const article=new JSDOM(fs.readFileSync(path.join(root,file),'utf8')).window.document;
+   const entry=index.querySelector('main a[href="'+file+'"]');
+   assert.ok(entry,file+': Field Notes breadcrumb missing');
+   assert.ok(finder.querySelector('#search-results a[href="'+file+'"]'),file+': search route missing');
+   const draft=article.querySelector('meta[name="robots"]')?.content.includes('noindex');
+   if(draft){
+     assert.match(entry.closest('article').textContent,/Draft/);
+     assert.ok(index.querySelector('#editorial-review-drafts'));
+     for(const xml of ['feed.xml','sitemap.xml']) assert.ok(!fs.readFileSync(path.join(root,xml),'utf8').includes(file),file+': draft in '+xml);
+   }else{
+     for(const xml of ['feed.xml','sitemap.xml']) assert.ok(fs.readFileSync(path.join(root,xml),'utf8').includes(file),file+': published article absent from '+xml);
+   }
+ }
+});

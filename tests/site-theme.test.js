@@ -80,3 +80,21 @@ test('editorial discovery descriptions and resource disclosures reuse the readab
  assert.match(css,/\.made-sick-site :is\(\.story-copy,\.resource-section\)\s*\{\s*font-size:\s*1\.25rem;\s*line-height:\s*1\.7;/);
  assert.match(css,/\.made-sick-site \.resource-section \.directory-card \.notice\s*\{\s*font-size:\s*1\.25rem;\s*line-height:\s*1\.7;/);
 });
+
+test('editorial articles use a full-width reading track and expandable top contents', () => {
+  const css=fs.readFileSync(path.join(root,'styles.css'),'utf8');
+  assert.match(css,/\.page-journalism \.journalism-layout\s*\{[^}]*grid-template-columns:\s*minmax\(0,1fr\)/);
+  assert.match(css,/\.made-sick-site\.page-field-notes \.field-note-layout\s*\{[^}]*grid-template-columns:\s*minmax\(0,1fr\)/);
+  assert.match(css,/\.made-sick-site\.page-field-notes \.field-note-reading\s*\{[^}]*max-width:\s*none/);
+  for (const file of files.filter(f=>f.startsWith('field-notes-'))) {
+    const doc=new JSDOM(fs.readFileSync(path.join(root,file),'utf8')).window.document;
+    const header=doc.querySelector('.field-note-hero');
+    assert.ok(header?.querySelector(':scope > h1'), file+': headline gets the full page');
+    assert.ok(header?.querySelector(':scope > .lede'), file+': lead gets the full page');
+    const contents=doc.querySelector('.field-note-layout > .field-note-contents > details');
+    assert.ok(contents?.querySelector('summary'),file+': native expandable contents above article');
+    assert.equal(contents.open,false,file+': optional contents start collapsed');
+    assert.ok(doc.querySelector('.field-note-layout > .field-note-reading'),file+': one reading column');
+    for(const link of contents.querySelectorAll('a[href^="#"]')) assert.ok(doc.getElementById(link.hash.slice(1)),file+': missing target '+link.hash);
+  }
+});
