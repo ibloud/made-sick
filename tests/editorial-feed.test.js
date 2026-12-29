@@ -25,3 +25,16 @@ test('journalist invitation preserves consent and newsroom independence boundari
   assert.match(html,/id="source-safety"/);
   assert.match(html,/real-time locations/);
 });
+
+test('independent creator case study is an original discoverable field note, not an access fee', () => {
+  const file='field-notes-ren-revenue-forecast.html';
+  const doc=new JSDOM(fs.readFileSync(path.join(root,file),'utf8')).window.document;
+  assert.equal(doc.querySelector('link[rel="canonical"]').href,'https://made-sick.org/'+file);
+  assert.ok(doc.querySelector('.field-note-hero img').alt);
+  assert.ok(fs.existsSync(path.join(root,doc.querySelector('.field-note-hero img').getAttribute('src'))));
+  for(const link of doc.querySelectorAll('.field-note-contents a')) assert.ok(doc.querySelector(link.getAttribute('href')));
+  assert.match(doc.querySelector('#participation').parentElement.textContent,/playtesting stay free/);
+  assert.match(doc.body.textContent,/not an activated payment system/);
+  assert.match(doc.body.textContent,/AI-assisted research and writing/);
+  for(const pathname of ['field-notes.html','sitemap.xml','feed.xml']) assert.ok(fs.readFileSync(path.join(root,pathname),'utf8').includes(file),pathname);
+});

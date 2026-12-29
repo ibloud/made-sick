@@ -66,3 +66,17 @@ test('field note routes opt into native appearance and accessible editorial artw
   assert.match(sheet, /@media\s*\(prefers-contrast:more\)/);
   assert.match(sheet, /@media\s*\(forced-colors:active\)/);
 });
+
+test('editorial body and titles use the scoped reading scale without changing navigation', () => {
+  const css=fs.readFileSync(path.join(root,'styles.css'),'utf8');
+  assert.match(css,/\.made-sick-site\.page-journalism \.journalism-main\s*\{\s*font-size:\s*1\.25rem;\s*line-height:\s*1\.7;/);
+  assert.match(css,/\.made-sick-site\.page-journalism \.journalism-main h1\s*\{\s*font-size:\s*clamp\(2rem, 3vw, 3rem\);/);
+  assert.match(css,/@media \(max-width: 56rem\)/);
+  assert.match(css,/\.made-sick-site \.grouped-header \.wordmark \{[^}]*flex-wrap: wrap/);
+});
+
+test('editorial discovery descriptions and resource disclosures reuse the readable scale', () => {
+ const css=fs.readFileSync(path.join(root,'styles.css'),'utf8');
+ assert.match(css,/\.made-sick-site :is\(\.story-copy,\.resource-section\)\s*\{\s*font-size:\s*1\.25rem;\s*line-height:\s*1\.7;/);
+ assert.match(css,/\.made-sick-site \.resource-section \.directory-card \.notice\s*\{\s*font-size:\s*1\.25rem;\s*line-height:\s*1\.7;/);
+});
