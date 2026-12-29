@@ -1,0 +1,37 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const {JSDOM} = require('jsdom');
+const root = path.join(__dirname, '..');
+const article = 'field-notes-aging-accessibility.html';
+const canonical = 'https://made-sick.org/' + article;
+test('aging editorial preserves evidence, agency and consent boundaries', () => {
+  const doc = new JSDOM(fs.readFileSync(path.join(root,article),'utf8')).window.document;
+  assert.equal(doc.querySelector('link[rel="canonical"]').href,canonical);
+  assert.equal(doc.querySelectorAll('link[rel="stylesheet"]').length,1);
+  assert.match(doc.querySelector('link[rel="stylesheet"]').getAttribute('href'),/^styles\.css\?v=/);
+  assert.ok(doc.body.classList.contains('made-sick-site'));
+  assert.equal(doc.querySelectorAll('h1').length,1);
+  assert.ok(doc.querySelector('a[href="https://www.ftc.gov/system/files/ftc_gov/pdf/2026-older-adults-report-10192026.pdf"]'));
+  assert.ok(doc.querySelector('a[href="https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf#page=44"]'));
+  assert.match(doc.body.textContent,/must not be added/);
+  assert.match(doc.body.textContent,/not known criminal revenue/);
+  assert.match(doc.body.textContent,/participant-reported counts/);
+  assert.match(doc.body.textContent,/not a controlled study/);
+  assert.match(doc.body.textContent,/not proof of algorithmic neutrality/);
+  assert.match(doc.body.textContent,/wait for your approval/);
+  assert.match(doc.body.textContent,/AI-assisted research and drafting/);
+  for (const a of doc.querySelectorAll('.field-note-contents a[href^="#"]')) assert.ok(doc.getElementById(a.getAttribute('href').slice(1)));
+  assert.ok(fs.existsSync(path.join(root,doc.querySelector('.field-note-art img').getAttribute('src'))));
+});
+test('aging editorial discovery routes use owned canonical URL', () => {
+  const entries = JSON.parse(fs.readFileSync(path.join(root,'editorial-feed.json'),'utf8'));
+  assert.equal(entries.filter(e=>e.path==='/'+article).length,1);
+  const fieldNotes = new JSDOM(fs.readFileSync(path.join(root,'field-notes.html'),'utf8')).window.document;
+  assert.ok(fieldNotes.querySelector('a[href="'+article+'"]'));
+  const sitemap = fs.readFileSync(path.join(root,'sitemap.xml'),'utf8');
+  assert.ok(sitemap.includes('<loc>'+canonical+'</loc>'));
+  const rss = fs.readFileSync(path.join(root,'feed.xml'),'utf8');
+  assert.ok(rss.includes('<guid isPermaLink="true">'+canonical+'</guid>'));
+});
