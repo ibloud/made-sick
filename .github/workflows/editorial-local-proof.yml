@@ -13,7 +13,7 @@ jobs:
       matrix:
         include:
           - case: excellence-graduate
-            sha: 0f8ed358e639ef78ec949571cda2727b0199e3af
+            sha: 8cd3841312139970568e82ac5bc0a98e48a695ba
             pages: field-notes-excellence-after-the-lesson.html,field-notes-excellence-program-lessons.html
     steps:
       - uses: actions/checkout@v4
@@ -92,25 +92,24 @@ jobs:
                     }
                   }
                   if(route==='field-notes-excellence-program-lessons.html'){
-                    const gate=page.locator('#program-art-gate');
-                    const button=page.locator('#load-program-art');
-                    assert.equal(await gate.locator('img').count(),0);
-                    assert.ok(await button.isVisible());
+                    const artwork=page.locator('#original-program img');
+                    assert.equal(await artwork.count(),1);
+                    assert.ok(await artwork.isVisible());
+                    assert.ok(await artwork.evaluate(img=>img.complete&&img.naturalWidth>0));
                     const details=page.locator('main details').first();
                     await details.locator('summary').focus();
                     await page.keyboard.press('Enter');
                     assert.equal(await details.getAttribute('open'),'');
                     assert.equal(await details.locator('li').count(),13);
                     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
-                    await button.focus();
-                    await page.keyboard.press('Enter');
-                    assert.equal(await gate.locator('img').count(),1);
-                    assert.match(await gate.locator('img').getAttribute('src'),/TechBundle\.jpg$/);
-                    assert.equal(await page.evaluate(()=>document.activeElement.id),'program-art-gate');
-                    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
-                    // Artist image network deliberately intercepted; source image retrieval tested separately.
                     const links=await page.locator('nav.field-note-contents a').evaluateAll(links=>links.map(a=>a.hash.slice(1)));
                     for(const id of links) assert.equal(await page.locator('[id="'+id+'"]').count(),1);
+                  }
+                  if(route==='field-notes-excellence-after-the-lesson.html'){
+                    const portrait=page.locator('img[src*="excellence-program-founder-archive-review"]');
+                    await portrait.scrollIntoViewIfNeeded();
+                    await portrait.evaluate(img=>img.decode());
+                    assert.ok(await portrait.evaluate(img=>img.naturalWidth>0));
                   }
                   if(route==='journalism.html'){
                     const details=page.locator('main details').first();
