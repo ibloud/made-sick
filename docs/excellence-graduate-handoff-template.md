@@ -1,4 +1,4 @@
-# Graduate-to-industry handoff worksheet (draft)
+# Graduate-to-industry handoff worksheet
 Independent Loptr Lab practice. Keep this copy private unless you choose to share it. No enrollment, fee, private disclosure or employment promise.
 
 - Target role / industry:
@@ -20,4 +20,4 @@ Independent Loptr Lab practice. Keep this copy private unless you choose to shar
 - Independent next step if no reply:
 - After 30 days: working sample? Can explain five terms? Critique and revision complete? Independent next step? Access barriers? Confidence?
 
-Use the visual tutorial and source reading list at https://made-sick.org/field-notes-excellence-program-lessons.html (planned canonical URL, publication pending). Read only the resources appropriate to your role. Thoolie resources, 50 Ways and copyright office guides are educational, not individualized legal advice. Never disclose private records, upload another creator's work without authority or make access to a person a condition of progress.
+Use the visual tutorial and source reading list at https://made-sick.org/field-notes-excellence-program-lessons.html. Read only the resources appropriate to your role. Thoolie resources, 50 Ways and copyright office guides are educational, not individualized legal advice. Never disclose private records, upload another creator's work without authority or make access to a person a condition of progress.
