@@ -87,12 +87,14 @@ jobs:
                     await page.screenshot({path:path.join(out,route+'-'+width+'-'+scale+'x.png')});
                   }
                   if(route==='field-notes-call-me-karizma-gloom-rooms.html'){
-                    assert.equal(await page.locator('iframe').count(),0);
+                    assert.equal(await page.locator('#artist-video-gate iframe').count(),0);
                     const button=page.locator('#load-artist-video');
                     if(await button.count()){
                       assert.ok(await button.isVisible());
+                      assert.equal(await page.locator('iframe[src*="youtube-nocookie.com"]').count(),0);
                       await button.click();
-                      assert.equal(await page.locator('iframe').count(),1);
+                      assert.equal(await page.locator('#artist-video-gate iframe').count(),1);
+                      assert.equal(await page.locator('#artist-video-gate iframe').getAttribute('src'),'https://www.youtube-nocookie.com/embed/K3GQjjVlrF4');
                     }
                   }
                   if(route==='journalism.html'){
