@@ -1763,3 +1763,116 @@ body.made-sick-site main p.lede{width:auto;max-width:none}
 .page-journalism .framing-graphic .frame-limit{font-size:1rem}
 .page-journalism .journalism-following{max-width:72ch}
 @media(max-width:850px){.page-journalism .framing-lab{grid-template-columns:1fr}}
+
+
+/* Field notes: editorial introduction and native appearance. Other routes keep
+   the shared light palette and permit Safari Adaptive Dark Mode to adapt it. */
+html.field-notes-document { color-scheme: light dark; background: #f4ebdd; }
+.made-sick-site.page-field-notes .field-note-hero { gap: clamp(1.5rem,3vw,2.6rem); align-items: start; margin-block-end: 2rem; }
+.made-sick-site.page-field-notes .field-note-hero h1 { max-width: none; }
+.made-sick-site.page-field-notes .field-note-hero > div > p:last-child { max-width: 82ch; }
+.made-sick-site.page-field-notes .field-note-art { max-width: 30rem; justify-self: end; }
+.made-sick-site.page-field-notes .field-note-layout { grid-template-columns: minmax(0,2fr) minmax(0,1fr); gap: clamp(1.5rem,3vw,2.6rem); align-items: start; }
+.made-sick-site.page-field-notes .field-note-reading { grid-column: 1; grid-row: 1; min-width: 0; max-width: 82ch; margin: 0; }
+.made-sick-site.page-field-notes .field-note-article { overflow-wrap: anywhere; }
+.made-sick-site.page-field-notes .field-note-contents { padding: 1rem clamp(1rem,3vw,1.5rem); background: var(--surface-color); border: var(--line-thin); margin-block: 0; grid-column: 2; grid-row: 1; min-width: 0; }
+.made-sick-site.page-field-notes .field-note-contents h2 { font: 750 1.25rem/1.35 system-ui,sans-serif; margin: 0 0 .75rem; }
+.made-sick-site.page-field-notes .field-note-contents a { text-underline-offset: .2em; }
+.made-sick-site.page-field-notes .field-note-reading > :is(h2,h3) { margin-block-start: 2rem; }
+.made-sick-site.page-field-notes .field-note-reading > h2:first-child { margin-block-start: 0; }
+.made-sick-site.page-field-notes .field-note-reading > :is(p,ol,ul,section) { margin-block-end: 1rem; }
+@media (max-width:850px) {
+  .made-sick-site.page-field-notes .field-note-art { justify-self: start; width: min(100%,30rem); }
+  .made-sick-site.page-field-notes .field-note-layout { grid-template-columns: minmax(0,1fr); }
+  .made-sick-site.page-field-notes :is(.field-note-reading,.field-note-contents) { grid-column: auto; grid-row: auto; }
+}
+@media (prefers-color-scheme:dark) {
+  html.field-notes-document { background: #191917; }
+  body.made-sick-site.page-field-notes {
+    --paper:#191917; --ink:#f4ebdd; --surface-color:#292925; --text-main:#f4ebdd;
+    --text-muted:#d3cabb; --red:#9cdbd3; --acid:#e8b949; --focus:#e8b949;
+    --danger:#ffc4cc;
+  }
+  /* Maintain the familiar dark/gold brand header rather than inverting it. */
+  .made-sick-site.page-field-notes .grouped-header {
+    --paper:#f4ebdd; --ink:#242321; --focus:#e8b949;
+    background:#242321; color:#f4ebdd; border-bottom:1px solid #63605a;
+  }
+  .made-sick-site.page-field-notes .grouped-header .nav-links {
+    background:#292925; border-color:#d3cabb;
+  }
+  .made-sick-site.page-field-notes .grouped-header .nav-links a { color:#f4ebdd; }
+  .made-sick-site.page-field-notes .grouped-header .nav-links a:hover,
+  .made-sick-site.page-field-notes .grouped-header .nav-links a:focus-visible { background:#3d3b36; color:#f4ebdd; }
+  .made-sick-site.page-field-notes :is(.button:not(.button-secondary),.pixie-radar-close) { color:#242321; }
+  .made-sick-site.page-field-notes .button:hover { color:#191917; background:#f4ebdd; }
+  .made-sick-site.page-field-notes :is(.pixie-launcher,.pixie-radar-close):focus-visible { outline-color:#e8b949; }
+}
+@media (prefers-contrast:more) {
+  body.made-sick-site.page-field-notes { --text-muted:var(--ink); --focus:var(--ink); }
+  .made-sick-site.page-field-notes :is(.field-note-contents,.field-note-art) { border-width:2px; }
+}
+@media (forced-colors:active) {
+  .made-sick-site.page-field-notes :is(.field-note-contents,.field-note-art,.pixie-launcher) { border:2px solid CanvasText; }
+  .made-sick-site.page-field-notes a:focus-visible { outline-color:Highlight; }
+}
+
+/* Editorial reading scale: preserve brand, navigation and campaign display hierarchy. */
+.made-sick-site.page-journalism .journalism-main {
+  font-size: 1.25rem;
+  line-height: 1.7;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.made-sick-site.page-journalism .journalism-main h1 {
+  font-size: clamp(2rem, 3vw, 3rem);
+  line-height: 1.2;
+}
+.made-sick-site.page-journalism .journalism-main h2 {
+  font-size: clamp(1.625rem, 2.2vw, 2rem);
+  line-height: 1.3;
+}
+.made-sick-site.page-journalism .journalism-main h3 {
+  font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+  line-height: 1.4;
+}
+.made-sick-site.page-journalism .journalism-main .lede { font-size: 1.375rem; line-height: 1.6; }
+.made-sick-site.page-journalism .journalism-main .reading-flow p:not(.eyebrow) { margin-block-end: 1em; }
+.made-sick-site.page-journalism .journalism-main .field-note-contents h2 { font-size: 1.25rem; line-height: 1.35; }
+.made-sick-site.page-journalism .journalism-main :is(.field-note-contents,.journalism-resources,.journalism-copy,.journalism-intro > div) { min-width: 0; }
+.made-sick-site.page-journalism .journalism-art figcaption { font-size: 1rem; line-height: 1.6; }
+/* Discovery descriptions and professional-resource disclosures are reading roles,
+   not compact tags or navigation. Keep their shared scale with editorial articles. */
+.made-sick-site :is(.story-copy,.resource-section) {
+  font-size: 1.25rem;
+  line-height: 1.7;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.made-sick-site .resource-section .directory-card .notice {
+  font-size: 1.25rem;
+  line-height: 1.7;
+}
+/* Use a relative breakpoint so larger text can stack editorial columns sooner. */
+@media (max-width: 56rem) {
+  .made-sick-site.page-journalism :is(.journalism-intro,.journalism-layout,.framing-lab) { grid-template-columns: minmax(0,1fr); }
+  .made-sick-site.page-field-notes :is(.field-note-reading,.field-note-contents) { grid-column: auto; grid-row: auto; }
+}
+
+/* At narrow widths and enlarged text, allow wordmark and menu to wrap instead of clipping. */
+@media (max-width: 38rem) {
+  .made-sick-site .grouped-header { flex-wrap: wrap; }
+  .made-sick-site .grouped-header .wordmark { min-width: 0; flex-wrap: wrap; white-space: normal; overflow-wrap: anywhere; }
+  .made-sick-site .grouped-header .wordmark span { min-width: 0; }
+  .made-sick-site :is(.profile-card,.directory-card) :is(.card-top,.tags) { flex-wrap: wrap; min-width: 0; overflow-wrap: anywhere; }
+  .made-sick-site :is(.profile-card,.directory-card) .status { white-space: normal; max-width: 100%; }
+  .made-sick-site main :is(a,p,li,legend,strong,summary) { overflow-wrap: anywhere; }
+  .made-sick-site .section-heading > * { min-width: 0; }
+  .made-sick-site :is(.pilot-grid,.session-steps) { grid-template-columns: minmax(0,1fr); }
+  .made-sick-site :is(.pilot-grid,.session-steps) > * { min-width: 0; }
+  .made-sick-site .pilot-console { padding-inline: clamp(.5rem, 4vw, 1.25rem); }
+  .made-sick-site .pilot-console :is(fieldset,legend) { min-inline-size: 0; max-width: 100%; }
+  .made-sick-site .pilot-console fieldset { padding-inline: clamp(.5rem, 4vw, 1.5rem); }
+  .made-sick-site .session-steps { padding-inline-start: 0; }
+  .made-sick-site .session-steps li > div { min-width: 0; }
+}

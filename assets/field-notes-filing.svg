@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="520" viewBox="0 0 720 520" role="img" aria-labelledby="title desc">
+<title id="title">Make room for the work</title><desc id="desc">An editorial illustration: loose creative file cards travel through a deliberate organizing process into one labeled project folder, leaving space for music, writing and play.</desc>
+<defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#faf6ee" stroke-opacity=".08"/></pattern></defs>
+<rect width="720" height="520" fill="#242321"/><rect width="720" height="520" fill="url(#grid)"/>
+<path d="M25 26H695V494H25Z" fill="none" stroke="#e8b949" stroke-width="2"/>
+<circle cx="630" cy="108" r="67" fill="#285653"/><circle cx="630" cy="108" r="52" fill="none" stroke="#e8b949" stroke-width="2" stroke-dasharray="4 7"/>
+<path d="M633 48v14m0 92v14m-60-60h14m92 0h14" stroke="#e8b949" stroke-width="3"/>
+<g transform="rotate(-13 154 151)"><rect x="86" y="87" width="139" height="112" rx="4" fill="#faf6ee" stroke="#242321" stroke-width="3"/><path d="M103 113h89M103 132h65M103 151h84" stroke="#285653" stroke-width="5"/><circle cx="200" cy="172" r="12" fill="#e8b949"/></g>
+<g transform="rotate(12 245 160)"><rect x="196" y="94" width="110" height="137" rx="4" fill="#e8b949" stroke="#242321" stroke-width="3"/><path d="M217 156v-19m12 34v-49m12 61v-72m12 56v-40m12 18v-10m12 38v-62" stroke="#242321" stroke-width="5" stroke-linecap="round"/></g>
+<g transform="rotate(9 100 240)"><rect x="56" y="193" width="108" height="86" rx="4" fill="#285653" stroke="#faf6ee" stroke-width="2"/><path d="M93 215l32 22-32 19z" fill="#faf6ee"/></g>
+<path d="M225 254C284 320 367 296 405 235" fill="none" stroke="#e8b949" stroke-width="5" stroke-linecap="round" stroke-dasharray="8 13"/><path d="m387 240 24-17-3 29" fill="none" stroke="#e8b949" stroke-width="5" stroke-linecap="round"/>
+<g transform="translate(393 144)"><path d="M11 63V23H106l23 25h125v178H11Z" fill="#285653" stroke="#faf6ee" stroke-width="3"/><rect x="38" y="12" width="175" height="124" rx="5" fill="#faf6ee" stroke="#242321" stroke-width="4"/><path d="M61 41h130M61 61h102M61 81h116" stroke="#285653" stroke-width="5" stroke-linecap="round"/><path d="M0 97h275l-22 137H19Z" fill="#e8b949" stroke="#242321" stroke-width="3"/><rect x="58" y="139" width="158" height="45" fill="#242321"/><text x="137" y="169" text-anchor="middle" font-family="system-ui,sans-serif" font-size="24" font-weight="800" fill="#faf6ee" letter-spacing="2">PROJECT</text></g>
+<path d="M53 383H667" stroke="#e8b949" stroke-width="2"/><text x="55" y="420" fill="#e8b949" font-family="system-ui,sans-serif" font-size="19" font-weight="800" letter-spacing="3">STOP · SORT · PLAY</text><text x="54" y="464" fill="#faf6ee" font-family="system-ui,sans-serif" font-size="36" font-weight="800">Make room for the work.</text>
+</svg>
