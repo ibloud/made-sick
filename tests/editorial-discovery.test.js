@@ -28,7 +28,7 @@ test('editorial reading pathway is separate from participant enrollment and gene
   }
 });
 
-test('home keeps three historical cards while making owned journalism discoverable', () => {
+test('home keeps three featured cards while making owned journalism discoverable', () => {
   const doc = document('index.html');
   const stories = doc.getElementById('stories');
   assert.equal(stories.querySelectorAll('.story-card').length, 3);

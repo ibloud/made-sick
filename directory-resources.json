@@ -1931,6 +1931,55 @@
       "accessibility": "Website and forms not independently tested with VoiceOver.",
       "practicalAction": "Find local activities and check availability before registering.",
       "actionLabel": "Explore Minnesota opportunities"
+    },
+    {
+      "id": "gloomy-culture-artist-development",
+      "name": "Call Me Karizma · Gloom Rooms & Gloomy Culture",
+      "kind": "resource",
+      "recordType": "resource",
+      "description": "Artist-led community, song review and optional paid music-development guidance. Fan chat is separate from paid professional services.",
+      "url": "https://outnw.me/callmekarizma",
+      "evidenceUrl": "https://gloomyculture.com/",
+      "tags": [
+        "music production",
+        "artist development",
+        "community",
+        "creative economy"
+      ],
+      "jurisdiction": "United States",
+      "location": "Minnesota",
+      "reviewedOn": "2026-12-23",
+      "verification": "Artist profile and Gloom Rooms public landing were checked; coaching and fee terms are provider claims. No community or individual outcome independently verified.",
+      "relationship": "Independent editorial reference; no partnership, participation or endorsement established.",
+      "fees": "Coaching advertised from $250/month; song review pricing and community access terms not independently verified.",
+      "availability": "Fan chat requires sign-in; music-production channels, availability of coaching, and responses not verified.",
+      "accessibility": "Native assistive technology and inside-chat access not tested.",
+      "practicalAction": "Use the free composition sketchbook first; read submission and cancellation terms before sending any original music. Peer conversation is not guaranteed professional advice.",
+      "actionLabel": "Official artist links",
+      "additionalLinks": [
+        {
+          "url": "https://gloomrooms.callmekarizma.com/",
+          "label": "Gloom Rooms fan community"
+        },
+        {
+          "url": "https://gloomyculture.com/songreview",
+          "label": "Song review"
+        },
+        {
+          "url": "https://gloomyculture.com/packages",
+          "label": "Optional coaching packages"
+        },
+        {
+          "url": "field-notes-call-me-karizma-gloom-rooms.html",
+          "label": "Made Sick featured artist"
+        }
+      ],
+      "detailLinks": [
+        {
+          "url": "https://gloomyculture.com/terms",
+          "label": "Submission rights and terms"
+        }
+      ]
     }
   ]
 }
