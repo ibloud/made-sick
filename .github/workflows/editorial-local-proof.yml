@@ -12,9 +12,21 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - case: excellence-graduate
-            sha: 8cd3841312139970568e82ac5bc0a98e48a695ba
-            pages: field-notes-excellence-after-the-lesson.html,field-notes-excellence-program-lessons.html
+          - case: fieldnotes-one
+            sha: 516cae9dbcbd0cf42c50f7110f3938c1d472f915
+            pages: field-notes-accessible-creative-filing.html,field-notes-aging-accessibility.html,field-notes-call-me-karizma-gloom-rooms.html
+          - case: fieldnotes-two
+            sha: 516cae9dbcbd0cf42c50f7110f3938c1d472f915
+            pages: field-notes-excellence-after-the-lesson.html,field-notes-excellence-program-lessons.html,field-notes-ren-revenue-forecast.html
+          - case: editorial-index
+            sha: 516cae9dbcbd0cf42c50f7110f3938c1d472f915
+            pages: journalism.html,field-notes.html,index.html,directory.html,search.html,stories.html
+          - case: other-one
+            sha: 516cae9dbcbd0cf42c50f7110f3938c1d472f915
+            pages: admin.html,bard-tour.html,future-vision.html,influences.html,join.html
+          - case: other-two
+            sha: 516cae9dbcbd0cf42c50f7110f3938c1d472f915
+            pages: pixie-care.html,privacy.html,story-finder.html,terms.html,voting-edition.html
     steps:
       - uses: actions/checkout@v4
         with:
@@ -48,9 +60,9 @@ jobs:
             const results=[];
             const out=path.join(process.env.RUNNER_TEMP,'editorial-proof');
             for (const route of process.env.PAGES.split(',')){
-              for (const width of [320,390,820,1440]){
+              for (const width of ((route.startsWith('field-notes-')||route==='journalism.html')?[320,390,820,1024,1440]:[320,1440])){
                 for (const scale of [1,2]){
-                  const context=await browser.newContext({viewport:{width,height:900}});
+                  const context=await browser.newContext({viewport:{width,height:900},colorScheme:route.startsWith('field-notes')?'dark':'light'});
                   await context.route('**/*', r=>r.request().url().startsWith('http://127.0.0.1:8765/')?r.continue():r.abort());
                   const page=await context.newPage();
                   const response=await page.goto('http://127.0.0.1:8765/'+route,{waitUntil:'networkidle'});
@@ -77,8 +89,33 @@ jobs:
                   assert.ok(info.scrollWidth<=width+1,JSON.stringify({route,width,scale,...info}));
                   assert.equal(info.localBrokenImages.length,0,JSON.stringify(info.localBrokenImages));
                   const primary=route.startsWith('field-notes-')||route==='journalism.html';
-                  if(primary&&((width===320&&scale===2)||(width===1440&&scale===1))){
+                  if(primary&&((width===320&&scale===2)||(width===1024&&scale===1)||(width===1440&&scale===1))){
                     await page.screenshot({path:path.join(out,route+'-'+width+'-'+scale+'x.png')});
+                  }
+                  if(route.startsWith('field-notes-')){
+                    const layout=await page.locator('.field-note-layout').boundingBox();
+                    const prose=await page.locator('.field-note-reading').boundingBox();
+                    const hero=await page.locator('.field-note-hero').boundingBox();
+                    const title=await page.locator('.field-note-hero > h1').boundingBox();
+                    assert.ok(prose.width>=layout.width-1,JSON.stringify({route,width,scale,layout,prose}));
+                    assert.ok(title.width>=hero.width-1,JSON.stringify({route,width,scale,hero,title}));
+                    const toc=page.locator('.field-note-contents details');
+                    assert.equal(await toc.getAttribute('open'),null);
+                    await toc.locator('summary').focus();
+                    await page.keyboard.press('Enter');
+                    assert.equal(await toc.getAttribute('open'),'');
+                    const targets=await toc.locator('a').evaluateAll(as=>as.map(a=>a.hash.slice(1)));
+                    for(const id of targets) assert.equal(await page.locator('[id="'+id+'"]').count(),1);
+                    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+                    await toc.locator('summary').click();
+                    assert.equal(await toc.getAttribute('open'),null);
+                    info.proseWidth=prose.width;info.layoutWidth=layout.width;
+                  }
+                  if(route==='journalism.html'){
+                    const layout=await page.locator('.journalism-layout').boundingBox();
+                    const prose=await page.locator('.journalism-layout > .journalism-copy').boundingBox();
+                    assert.ok(prose.width>=layout.width-1,JSON.stringify({route,width,scale,layout,prose}));
+                    info.proseWidth=prose.width;info.layoutWidth=layout.width;
                   }
                   if(route==='field-notes-call-me-karizma-gloom-rooms.html'){
                     assert.equal(await page.locator('#artist-video-gate iframe').count(),0);
@@ -96,7 +133,7 @@ jobs:
                     assert.equal(await artwork.count(),1);
                     assert.ok(await artwork.isVisible());
                     assert.ok(await artwork.evaluate(img=>img.complete&&img.naturalWidth>0));
-                    const details=page.locator('main details').first();
+                    const details=page.locator('.field-note-reading details').first();
                     await details.locator('summary').focus();
                     await page.keyboard.press('Enter');
                     assert.equal(await details.getAttribute('open'),'');
@@ -125,10 +162,10 @@ jobs:
                 }
               }
             }
-            assert.equal(results.length,16);
+            assert.ok(results.length>=20);
             fs.writeFileSync(path.join(out,'results.json'),JSON.stringify({sha:process.env.EXACT_SHA,case:process.env.CASE_NAME,checks:results.length,results},null,2));
             console.log('PASS exact tree',process.env.EXACT_SHA,results.length,'render configurations');
-            console.log(JSON.stringify(results.map(({route,width,scale,scrollWidth,headingPx})=>({route,width,scale,scrollWidth,headingPx}))));
+            console.log(JSON.stringify(results.map(({route,width,scale,scrollWidth,headingPx,proseWidth,layoutWidth})=>({route,width,scale,scrollWidth,headingPx,proseWidth,layoutWidth}))));
             await browser.close();
           })().catch(e=>{console.error(e);process.exit(1)});
           JS
