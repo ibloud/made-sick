@@ -12,15 +12,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - case: aging
-            sha: 3b67e7aec45552f3f099b12be2e0e42b7aeb893c
-            pages: field-notes-aging-accessibility.html,field-notes.html,index.html
-          - case: artist
-            sha: 0b48008a6990e142eaf94daf01e7feb44446da91
-            pages: field-notes-call-me-karizma-gloom-rooms.html,field-notes.html,index.html,directory.html,search.html
-          - case: journalism
-            sha: 366ab88d93628d20e57a44b44b3452a0379a4c93
-            pages: journalism.html,field-notes.html,index.html
+          - case: excellence-graduate
+            sha: 0f8ed358e639ef78ec949571cda2727b0199e3af
+            pages: field-notes-excellence-after-the-lesson.html,field-notes-excellence-program-lessons.html
     steps:
       - uses: actions/checkout@v4
         with:
@@ -97,6 +91,27 @@ jobs:
                       assert.equal(await page.locator('#artist-video-gate iframe').getAttribute('src'),'https://www.youtube-nocookie.com/embed/K3GQjjVlrF4');
                     }
                   }
+                  if(route==='field-notes-excellence-program-lessons.html'){
+                    const gate=page.locator('#program-art-gate');
+                    const button=page.locator('#load-program-art');
+                    assert.equal(await gate.locator('img').count(),0);
+                    assert.ok(await button.isVisible());
+                    const details=page.locator('main details').first();
+                    await details.locator('summary').focus();
+                    await page.keyboard.press('Enter');
+                    assert.equal(await details.getAttribute('open'),'');
+                    assert.equal(await details.locator('li').count(),13);
+                    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+                    await button.focus();
+                    await page.keyboard.press('Enter');
+                    assert.equal(await gate.locator('img').count(),1);
+                    assert.match(await gate.locator('img').getAttribute('src'),/TechBundle\.jpg$/);
+                    assert.equal(await page.evaluate(()=>document.activeElement.id),'program-art-gate');
+                    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+                    // Artist image network deliberately intercepted; source image retrieval tested separately.
+                    const links=await page.locator('nav.field-note-contents a').evaluateAll(links=>links.map(a=>a.hash.slice(1)));
+                    for(const id of links) assert.equal(await page.locator('[id="'+id+'"]').count(),1);
+                  }
                   if(route==='journalism.html'){
                     const details=page.locator('main details').first();
                     if(await details.count()){
@@ -111,7 +126,7 @@ jobs:
                 }
               }
             }
-            assert.ok(results.length>=24);
+            assert.equal(results.length,16);
             fs.writeFileSync(path.join(out,'results.json'),JSON.stringify({sha:process.env.EXACT_SHA,case:process.env.CASE_NAME,checks:results.length,results},null,2));
             console.log('PASS exact tree',process.env.EXACT_SHA,results.length,'render configurations');
             console.log(JSON.stringify(results.map(({route,width,scale,scrollWidth,headingPx})=>({route,width,scale,scrollWidth,headingPx}))));
