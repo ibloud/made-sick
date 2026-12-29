@@ -61,3 +61,37 @@ test('community action opens its own grouped cards rather than an inline link wa
  assert.equal(d.querySelector('#other-resources').querySelectorAll('article').length,data.filter(r=>!r.tags.includes('community action')).length);
  assert.equal(d.querySelectorAll('#community-action').length,1);
 });
+
+test('Dylan editorial card is discoverable without participant enrollment, embeds or affiliate links', () => {
+ const win = new JSDOM(read('directory.html'), {runScripts:'outside-only',url:'https://made-sick.org/directory.html'}).window;
+ const card = win.document.querySelector('#creator-dylan-hasselbaink');
+ assert.ok(card);
+ assert.equal(card.dataset.kind, 'reference');
+ assert.match(card.textContent, /Editorial reference/);
+ assert.match(card.textContent, /Not enrolled/);
+ assert.match(card.textContent, /not a diagnosis or medical advice/);
+ assert.match(card.textContent, /no partnership, affiliate link or endorsement/);
+ assert.match(card.textContent, /shop is commercial/);
+ assert.equal(card.querySelectorAll('iframe, img, form, script').length, 0);
+ const urls = [...card.querySelectorAll('a')].map(link => link.href);
+ assert.deepEqual(urls, ['https://www.youtube.com/watch?v=ZvhAm6iC1mQ','https://www.youtube.com/watch?v=Y1jtmqONf9c','https://dylanswigcloset.com/pages/tutorials','https://dylanswigcloset.com/']);
+ assert.ok([...card.querySelectorAll('a')].every(link => link.rel.includes('noreferrer')));
+ win.eval(read('app.js'));
+ win.document.querySelector('[data-filter="reference"]').click();
+ assert.equal(card.classList.contains('hidden'), false);
+ win.document.querySelector('[data-filter="participant"]').click();
+ assert.equal(card.classList.contains('hidden'), true);
+ win.document.querySelector('[data-filter="ally"]').click();
+ assert.equal(card.classList.contains('hidden'), true);
+ win.document.querySelector('[data-filter="all"]').click();
+ assert.equal(card.classList.contains('hidden'), false);
+ win.close();
+ const search = new JSDOM(read('search.html'), {runScripts:'outside-only',url:'https://made-sick.org/search.html'}).window;
+ search.matchMedia = () => ({matches:false, addEventListener() {}});
+ search.eval(read('navigation.js'));
+ const input = search.document.getElementById('site-query');
+ input.value = 'Dylan wig';
+ input.dispatchEvent(new search.Event('input', {bubbles:true}));
+ assert.ok(search.document.querySelector('#search-results li:not([hidden]) a[href="directory.html#creator-dylan-hasselbaink"]'));
+ search.close();
+});
