@@ -11,28 +11,50 @@
 
 
 <link rel="canonical" href="https://made-sick.org/story-finder.html">
-<meta name="description" content="Search and review a public AT Protocol post archive without sharing credentials or uploading an archive.">
+<meta name="description" content="Search public AT Protocol posts by topic, linked article, or author archive without signing in or uploading an archive.">
 <meta property="og:title" content="Story Finder — Made Sick">
-<meta property="og:description" content="Search and review a public AT Protocol post archive without sharing credentials or uploading an archive.">
+<meta property="og:description" content="Search public AT Protocol posts by topic, linked article, or author archive without signing in or uploading an archive.">
 <meta property="og:url" content="https://made-sick.org/story-finder.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Made Sick">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Story Finder — Made Sick">
-<meta name="twitter:description" content="Search and review a public AT Protocol post archive without sharing credentials or uploading an archive.">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Story Finder — Made Sick", "url": "https://made-sick.org/story-finder.html", "description": "Search and review a public AT Protocol post archive without sharing credentials or uploading an archive."}</script>
+<meta name="twitter:description" content="Search public AT Protocol posts by topic, linked article, or author archive without signing in or uploading an archive.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Story Finder — Made Sick", "url": "https://made-sick.org/story-finder.html", "description": "Search public AT Protocol posts by topic, linked article, or author archive without signing in or uploading an archive."}</script>
 
 <script type="application/ld+json" id="site-breadcrumbs">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Made Sick","item":"https://made-sick.org/"},{"@type":"ListItem","position":2,"name":"Story Finder","item":"https://made-sick.org/story-finder.html"}]}</script>
 </head>
 <body class="made-sick-site finder-page page-story-finder">
-<a class="skip-link" href="#finder">Skip to search</a>
+<a class="skip-link" href="#network-search">Skip to search</a>
 <header class="site-header grouped-header"><a class="wordmark" href="index.html" aria-label="Made Sick home"><span>MADE</span><span>SICK</span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-menu" hidden>Menu</button><nav id="primary-menu" aria-label="Primary navigation"><details class="nav-group"><summary>Explore</summary><div class="nav-links"><a href="directory.html">Directory</a><a href="stories.html">Stories</a><a href="https://adventure.made-sick.org/travel.html">Travel &amp; Access</a><a href="influences.html">Influences</a><a href="https://atmosphere.loptrlab.com/?from=made-sick">Atmosphere field guide</a></div></details><details class="nav-group"><summary>Participate</summary><div class="nav-links"><a href="join.html">Join Made Sick</a><a href="index.html#how-it-works">How it works</a><a href="voting-edition.html">Vote</a></div></details><details class="nav-group"><summary>Projects</summary><div class="nav-links"><a href="index.html#pixie">PIXIE</a><a href="index.html#remedy-ward">Remedy Ward</a><a href="index.html#sessions">Made Sick Sessions</a><a href="bard-tour.html">Travelling bard · Review pitch</a><a href="https://adventure.made-sick.org/">Adventures · Pre-alpha</a></div></details><details class="nav-group"><summary>About</summary><div class="nav-links"><a href="index.html#about-made-sick">About Made Sick</a><a href="future-vision.html">Future Vision</a><a href="index.html#loptr-mission">Mission</a><a href="index.html#trust">Independence &amp; affiliations</a></div></details><a href="search.html">Search</a></nav><a class="button button-small nav-join" href="join.html">Join</a></header>
 <main>
 <section class="hero">
 <p class="eyebrow">Public archive · device-local review</p>
 <h1>Find the story in your feed.</h1>
-<p class="lede">Story Finder retrieves one author’s public AT Protocol posts from their public repository or Bluesky’s AppView, then searches the posts already loaded in this browser. It is designed for people who use social media as a diary, notebook, or distributed story archive.</p>
-<p class="notice"><strong>Privacy boundary:</strong> no password, Bluesky sign-in, DMs, likes, private data, analytics, or server-side archive. Your search terms and selections stay in this tab. A public post is never added to Made Sick without human review and consent.</p>
+<p class="lede">Story Finder retrieves public AT Protocol posts from an author’s archive or searches the public Bluesky index. Explore a conversation or listen to new public posts in real time. It is designed for people who use social media as a diary, notebook, or distributed story archive.</p>
+<p class="notice"><strong>Privacy boundary:</strong> no password, Bluesky sign-in, DMs, likes, private data, analytics, or server-side archive. Your searches use the selected public-data provider; selections stay in this tab. No query or result is stored by Made Sick. A public post is never added to Made Sick without human review and consent.</p>
+</section>
+<nav aria-label="Story Finder modes" class="actions"><a class="button" href="#network-search">Network search</a><a class="button button-secondary" href="#finder">Author archive</a><a class="button button-secondary" href="#thread-title">Conversation</a><a class="button button-secondary" href="#jetstream">Live discovery</a></nav>
+<section class="panel" id="network-search" aria-labelledby="network-title">
+<p class="eyebrow">Historical discovery · public index</p>
+<h2 id="network-title">Search across public posts</h2>
+<p>Find discussion of a topic or article without knowing who posted it. Search the public Bluesky index, then open a source or its conversation.</p>
+<p class="notice"><strong>External connection:</strong> On Search, your words, filters and connection data go directly to <code>api.bsky.app</code> (<a href="https://bsky.social/about/support/privacy-policy" rel="noreferrer">provider privacy policy</a>). No sign-in, tracking by Made Sick or server archive; do not enter secrets. The index may omit posts, including deleted or restricted content. Date filters also check the post’s recorded publication timestamp. No result does not prove nobody posted.</p>
+<form id="network-form">
+<label>Words or phrase<span>Use quotation marks for a phrase, or enter an exact article URL below.</span><input type="search" id="network-query" maxlength="400" placeholder="Artist, event, or a topic" autocomplete="off"></label>
+<label>Exact article URL (optional)<span>Full HTTPS link to the article being discussed.</span><input type="text" inputmode="url" id="network-url" maxlength="2048" placeholder="https://example.org/article" autocomplete="off"></label>
+<div class="row">
+<label>Author (optional)<span>Public handle or DID</span><input type="text" id="network-author" maxlength="253" placeholder="example.bsky.social" autocomplete="off"></label>
+<label>From post date (UTC)<span>Optional</span><input type="date" id="network-from"></label>
+<label>Through post date (UTC)<span>Optional</span><input type="date" id="network-to"></label>
+</div>
+<label>Sort<span>Newest in the index or ranked by the provider.</span><select id="network-sort"><option value="latest">Newest</option><option value="top">Top ranked</option></select></label>
+<div class="actions"><button type="submit" id="network-load">Search network</button><button type="button" class="secondary" id="network-more" disabled>More results</button><button type="button" class="secondary" id="network-stop" disabled>Stop search</button><button type="button" class="secondary" id="network-clear">Clear search</button></div>
+<p id="network-status" class="status" role="status" aria-live="polite">Enter a topic or article link to start.</p>
+</form>
+<div class="actions"><button type="button" class="secondary" id="network-export" disabled>Export selected source references</button></div>
+<p class="ledger-note">Select only the references you need. Exports contain source links, dates, identifiers and retrieval time, not other authors’ text. Public discovery does not establish permission to republish or enroll anyone.</p>
+<div class="results" id="network-results"></div>
 </section>
 <section class="panel" id="finder" aria-labelledby="finder-title">
 <p class="eyebrow">Step 1 · choose an archive</p><h2 id="finder-title">Load public posts</h2>
@@ -63,8 +85,9 @@
 </section>
 <section class="panel" aria-labelledby="thread-title">
 <h2 id="thread-title">Read a post and its conversation</h2>
-<form id="thread-form"><label>Public post link<span>Bluesky or mu.social post URL</span><input type="text" id="post-link" required></label><button>Read conversation</button></form>
+<form id="thread-form"><label>Public post link<span>Bluesky or mu.social post URL</span><input type="text" id="post-link" required></label><button aria-label="Read conversation">Read thread</button></form>
 <p id="thread-status" role="status" aria-live="polite"></p><div id="thread-results"></div>
+</section>
 <section class="panel" id="jetstream" aria-labelledby="jetstream-title">
 <p class="eyebrow">Live discovery · Jetstream</p><h2 id="jetstream-title">Listen to the public stream</h2>
 <p>Jetstream delivers new public AT Protocol events in real time. This is not a historical search: posts arrive only after you connect. Narrow the stream to one public account to reduce traffic, or listen network-wide and filter text in this browser.</p>
@@ -85,7 +108,7 @@
 <footer><p>Independent Made Sick research tool. Bluesky and AT Protocol are external services and do not endorse this project. Public API data remains subject to the author's deletions and current Bluesky availability.</p><p class="policy-links"><a href="privacy.html">Privacy &amp; your choices</a> · <a href="terms.html">Terms of Use</a></p></footer>
 <script src="story-retrieval.js?v=1"></script>
 <script src="story-ledger.js"></script>
-<script src="story-jetstream.js?v=1"></script>
+<script src="story-jetstream.js?v=2"></script>
 <script>
 "use strict";
 const API="https://public.api.bsky.app/xrpc/";
@@ -232,15 +255,10 @@ $("thread-form").addEventListener("submit",async event=>{
 });
 </script>
 <script src="pixie-launcher.js" defer></script>
-<script src="navigation.js" defer>
-const liveState={controller:null,items:[],seen:new Set(),running:false};
-const liveResults=$("jetstream-results"),liveStatus=$("jetstream-status");
-function renderLive(){liveResults.replaceChildren();if(!liveState.items.length){const p=document.createElement("p");p.className="empty";p.textContent="No live matches yet. Leave the stream running or adjust the filter.";liveResults.append(p)}liveState.items.slice().reverse().forEach(item=>{const card=document.createElement("article");card.className="post";const time=document.createElement("time");time.dateTime=item.post.record.createdAt;time.textContent=new Date(item.post.record.createdAt).toLocaleString();const body=document.createElement("p");body.textContent=item.post.record.text||"[No text]";const link=document.createElement("a");link.href="https://bsky.app/profile/"+encodeURIComponent(item.post.author.did)+"/post/"+encodeURIComponent(item.post.uri.split("/").pop());link.target="_blank";link.rel="noreferrer";link.textContent="Open original ↗";card.append(time,body,link);liveResults.append(card)});$("jetstream-export").disabled=!liveState.items.length}
-$("jetstream-form").addEventListener("submit",event=>{event.preventDefault();if(liveState.running)return;liveState.items=[];liveState.seen.clear();renderLive();liveState.running=true;$("jetstream-start").disabled=true;$("jetstream-stop").disabled=false;liveStatus.textContent="Starting stream…";liveState.controller=STORY_JETSTREAM.start({handle:$("jetstream-handle").value,query:$("jetstream-query").value,onStatus:message=>{liveStatus.textContent=message},onPost:item=>{if(liveState.seen.has(item.post.uri))return;liveState.seen.add(item.post.uri);liveState.items.push(item);if(liveState.items.length>500)liveState.items.shift();renderLive();}});});
-$("jetstream-stop").addEventListener("click",()=>{liveState.controller?.stop();liveState.running=false;$("jetstream-start").disabled=false;$("jetstream-stop").disabled=true;liveStatus.textContent="Stream stopped. "+liveState.items.length+" matching posts retained in this tab."});
-$("jetstream-clear").addEventListener("click",()=>{liveState.controller?.stop();liveState.running=false;liveState.items=[];liveState.seen.clear();$("jetstream-start").disabled=false;$("jetstream-stop").disabled=true;renderLive();liveStatus.textContent="Live results cleared from this tab."});
-$("jetstream-export").addEventListener("click",()=>{const payload={schemaVersion:1,source:"Bluesky Jetstream live stream",exportedAt:new Date().toISOString(),notice:"Live public records captured in this browser session. Not historical coverage or publication consent.",posts:liveState.items.map(item=>({uri:item.post.uri,cid:item.post.cid,authorDid:item.post.author.did,createdAt:item.post.record.createdAt,text:item.post.record.text,url:"https://bsky.app/profile/"+encodeURIComponent(item.post.author.did)+"/post/"+encodeURIComponent(item.post.uri.split("/").pop())}))};const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="made-sick-jetstream-live-"+new Date().toISOString().slice(0,10)+".json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);liveStatus.textContent=payload.posts.length+" live posts exported to your device."});
-</script>
+<script src="navigation.js" defer></script>
+<script src="story-network.js?v=1" defer></script>
+<script src="story-jetstream-ui.js?v=1" defer></script>
+
 </body>
 </html>
 
