@@ -48,9 +48,14 @@ The [journalist contributor program](https://made-sick.org/journalism.html) prov
 
 ## Story Finder
 
-[Story Finder](https://made-sick.org/story-finder.html) is a device-local research interface for people who use public AT Protocol posts as a diary, notebook, or distributed story archive. It resolves a public AT Protocol handle through Bluesky’s public API, loads the author's feed in chronological pages of up to 100 posts, and provides local text, exact-phrase, date, reply, repost, and link filters.
+[Story Finder](https://made-sick.org/story-finder.html) is a device-local research interface for people who use public AT Protocol posts as a diary, notebook, or distributed story archive. It offers four distinct modes:
 
-Selected posts can be exported as a creator-controlled JSON research ledger containing source URLs, timestamps, AT URIs, and text. The tool requires no Bluesky password or sign-in and does not read DMs, likes, private records, or other accounts' timelines. Search terms, loaded feed data, and selections are not sent to Made Sick or persisted by default. Export is not publication consent or directory enrollment.
+- **[Network search](https://made-sick.org/story-finder.html#network-search)** queries the public Bluesky index by words, exact article URL, author and UTC dates, without an account. Results are incomplete, source-reported matches; the browser requests up to 50 results per page and five pages per search.
+- **Author archive** resolves a public AT Protocol handle or DID, loads the author's public feed/repository in pages of up to 100 posts, and filters text, dates, replies, reposts and links locally.
+- **Conversation** opens a public post and available context.
+- **Live discovery** listens to new public events only after an explicit request; it is not historical search.
+
+Network search sends terms and filters directly to `api.bsky.app`; the source provider receives these and connection data. No network results, selections or query are sent to Made Sick or retained by default, and no credentials, DMs, likes or private records are requested. Explicitly selected network results export only reference identifiers, dates and links (no post text). The existing author-specific research ledger is separate. Clear empties that mode in the current tab. External provider retention and available public coverage differ. Export is not permission to publish or enroll a creator. See [retrieval design and acceptance](docs/story-finder-retrieval.md).
 
 ## Product model
 
