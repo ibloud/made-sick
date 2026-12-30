@@ -32,7 +32,7 @@ test('home keeps three featured cards while making owned journalism discoverable
   const doc = document('index.html');
   const stories = doc.getElementById('stories');
   assert.equal(stories.querySelectorAll('.story-card').length, 3);
-  assert.ok(stories.querySelector('a[href="field-notes.html"]'));
+  assert.ok(stories.querySelector('a[href="stories.html#field-notes"]'));
   assert.ok(stories.querySelector('a[href="directory.html#editorial-reading"]'));
 });
 
@@ -57,4 +57,32 @@ test('site search surfaces the new field note and journalism workflow by ordinar
     assert.equal(search('no-such-synthetic-result').length, 0);
     assert.match(win.document.getElementById('search-count').textContent, /No matches/);
   } finally { win.close(); }
+});
+
+test('one editorial hub preserves owned articles, external archive, legacy route and discovery', () => {
+  const hub = document('stories.html');
+  const notes = hub.getElementById('field-notes');
+  const archive = hub.getElementById('historical-stories');
+  assert.ok(notes && archive);
+  assert.equal(hub.querySelectorAll('h1').length,1);
+  assert.ok(hub.querySelector('a[href="#field-notes"]'));
+  assert.ok(hub.querySelector('a[href="#historical-stories"]'));
+  const feed = JSON.parse(read('editorial-feed.json'));
+  for (const entry of feed) {
+    const href=entry.path.replace(/^\//,'');
+    assert.equal(notes.querySelectorAll('a[href="'+href+'"]').length,1,href);
+    const article = document(href);
+    assert.ok(article.querySelector('a[href="stories.html#field-notes"]'),href);
+  }
+  assert.equal(archive.querySelectorAll('#story-list .story-card').length,9);
+  for (const card of archive.querySelectorAll('#story-list .story-card')) assert.ok(card.querySelector('a[href^="https://"]'));
+  const legacy = document('field-notes.html');
+  assert.equal(legacy.querySelector('link[rel="canonical"]').href,'https://made-sick.org/stories.html');
+  assert.equal(legacy.querySelector('meta[http-equiv="refresh"]').content,'0; url=stories.html#field-notes');
+  assert.ok(legacy.querySelector('main a[href="stories.html#field-notes"]'));
+  assert.equal(legacy.querySelectorAll('main article').length,0);
+  assert.doesNotMatch(read('sitemap.xml'),/<loc>https:\/\/made-sick\.org\/field-notes\.html<\/loc>/);
+  const search = document('search.html');
+  assert.equal(search.querySelectorAll('#search-results a[href="stories.html"]').length,1);
+  assert.equal(search.querySelectorAll('#search-results a[href="field-notes.html"],#search-results a[href="stories.html#field-notes"]').length,0);
 });

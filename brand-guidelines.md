@@ -109,3 +109,5 @@ Preview before production; do not merge, deploy or change domains without approv
 29 October 2026: documentation-only consolidation of existing approved direction
 from AGENTS, creative-process record, design QA and current shared CSS. No new
 archetypes, audience demographics, palette, logo, layout or product behavior added.
+
+30 December 2026: Owner clarified that Stories and Field Notes form one editorial destination, not duplicate menu entries. The canonical Explore link is Stories & Field Notes at stories.html. Original field notes lead the hub; historical stories remain visibly separate and link to their original sources. Preserve individual article permalinks, feed and search, and the legacy field-notes.html route as a redirect with a usable fallback.

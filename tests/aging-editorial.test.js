@@ -28,7 +28,7 @@ test('aging editorial preserves evidence, agency and consent boundaries', () => 
 test('aging editorial discovery routes use owned canonical URL', () => {
   const entries = JSON.parse(fs.readFileSync(path.join(root,'editorial-feed.json'),'utf8'));
   assert.equal(entries.filter(e=>e.path==='/'+article).length,1);
-  const fieldNotes = new JSDOM(fs.readFileSync(path.join(root,'field-notes.html'),'utf8')).window.document;
+  const fieldNotes = new JSDOM(fs.readFileSync(path.join(root,'stories.html'),'utf8')).window.document;
   assert.ok(fieldNotes.querySelector('a[href="'+article+'"]'));
   const sitemap = fs.readFileSync(path.join(root,'sitemap.xml'),'utf8');
   assert.ok(sitemap.includes('<loc>'+canonical+'</loc>'));

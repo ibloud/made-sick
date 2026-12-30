@@ -16,8 +16,9 @@ test('every site page uses the shared theme and canonical working navigation', (
     assert.match(sheets[0].getAttribute('href'), /^styles\.css\?/, `${file}: shared stylesheet`);
     assert.equal(doc.querySelectorAll('style, [style]').length, 0, `${file}: no embedded CSS`);
     assert.equal(doc.querySelector('.grouped-header')?.outerHTML, canonical, `${file}: navigation drift`);
-    const fieldNotes = doc.querySelector('#primary-menu .nav-group:first-child a[href="field-notes.html"]');
-    assert.equal(fieldNotes?.textContent, 'Field Notes', `${file}: direct editorial navigation`);
+    const fieldNotes = doc.querySelector('#primary-menu .nav-group:first-child a[href="stories.html"]');
+    assert.equal(fieldNotes?.textContent, 'Stories & Field Notes', `${file}: unified editorial navigation`);
+    assert.equal(doc.querySelectorAll('#primary-menu a[href="field-notes.html"], #primary-menu a[href="stories.html#field-notes"]').length,0, `${file}: no duplicate editorial menu destination`);
     assert.equal(doc.querySelectorAll('script[src="navigation.js"]').length, 1, `${file}: navigation must initialize once`);
   }
 });

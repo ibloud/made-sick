@@ -22,7 +22,7 @@ test('featured artist separates community, paid support, terms, and consent',()=
  const runtime=new JSDOM(read(name),{runScripts:'outside-only'});runtime.window.eval(read('artist-video-consent.js'));const consent=runtime.window.document.getElementById('load-artist-video');assert.equal(consent.hidden,false);assert.equal(runtime.window.document.querySelector('.field-note-art iframe'),null);consent.click();assert.equal(runtime.window.document.querySelector('.field-note-art iframe').getAttribute('src'),'https://www.youtube-nocookie.com/embed/K3GQjjVlrF4');runtime.window.close();
  const directory=doc('directory.html'); const card=directory.getElementById('resource-gloomy-culture-artist-development');
  assert.ok(card);assert.ok(card.querySelector('a[href="'+name+'"]'));
- for(const f of ['field-notes.html','search.html'])assert.ok(doc(f).querySelector('a[href="'+name+'"]'));
+ for(const f of ['stories.html','search.html'])assert.ok(doc(f).querySelector('a[href="'+name+'"]'));
  assert.match(read('sitemap.xml'),new RegExp(name.replace('.','\\.')));
  assert.match(read('feed.xml'),new RegExp(name.replace('.','\\.')));
 });
