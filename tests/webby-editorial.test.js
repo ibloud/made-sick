@@ -5,16 +5,20 @@ const {JSDOM}=require('jsdom');
 const root=path.join(__dirname,'..');
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const filename='field-notes-webby-accountability-without-erasure.html';
-test('Webby editorial preserves the official source and opt-in external player',()=>{
- const dom=new JSDOM(read(filename),{runScripts:'outside-only'}),doc=dom.window.document;
- assert.equal(doc.querySelectorAll('iframe').length,0);
- const template=doc.getElementById('artist-video-template'),frame=template.content.querySelector('iframe');
+test('Webby editorial uses the owner-requested standard official embed with a visible caption',()=>{
+ const dom=new JSDOM(read(filename)),doc=dom.window.document;
+ const frame=doc.querySelector('figure iframe');
+ assert.equal(doc.querySelectorAll('iframe').length,1);
  assert.equal(frame.getAttribute('src'),'https://www.youtube-nocookie.com/embed/eW9xH3feKEo');
  assert.ok(frame.title);assert.doesNotMatch(frame.src,/autoplay/);
- assert.ok(doc.querySelector('a[href="https://www.youtube.com/watch?v=eW9xH3feKEo"]'));
- dom.window.eval(read('artist-video-consent.js'));
- const button=doc.getElementById('load-artist-video');assert.equal(button.hidden,false);
- button.click();assert.equal(doc.querySelectorAll('iframe').length,1);assert.equal(doc.querySelector('iframe').src,frame.src);dom.window.close();
+ assert.equal(frame.loading||frame.getAttribute('loading'),'lazy');
+ assert.equal(doc.getElementById('load-artist-video'),null);
+ assert.equal(doc.getElementById('artist-video-template'),null);
+ const caption=frame.closest('figure').querySelector('figcaption');
+ assert.ok(caption.querySelector('a[href="https://www.youtube.com/watch?v=eW9xH3feKEo"]'));
+ assert.match(caption.textContent,/JP On Da Track/);
+ assert.match(caption.textContent,/YouTube may receive connection data/);
+ dom.window.close();
 });
 test('Webby field note has traceable evidence, editorial index, RSS, and one stylesheet',()=>{
  const doc=new JSDOM(read(filename)).window.document;
