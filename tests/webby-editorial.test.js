@@ -24,6 +24,6 @@ test('Webby field note has traceable evidence, editorial index, RSS, and one sty
  const doc=new JSDOM(read(filename)).window.document;
  assert.equal(doc.querySelectorAll('link[rel=stylesheet]').length,1);
  for(const id of ['legal-standing','audience','what-webby-said','our-position','editorial-accountability','method'])assert.ok(doc.getElementById(id));
- for(const f of ['field-notes.html','search.html','sitemap.xml','feed.xml'])assert.ok(read(f).includes(filename));
+ for(const f of ['stories.html','search.html','sitemap.xml','feed.xml'])assert.ok(read(f).includes(filename));
  assert.match(doc.body.textContent,/57 distinct records from 28 accounts/);
 });

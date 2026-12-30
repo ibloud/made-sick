@@ -1878,3 +1878,15 @@ html.field-notes-document { color-scheme: light dark; background: #f4ebdd; }
   .made-sick-site .session-steps { padding-inline-start: 0; }
   .made-sick-site .session-steps li > div { min-width: 0; }
 }
+
+/* One editorial hub: original notes and the linked historical archive. */
+.page-stories #field-notes .editorial-lead{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:1.25rem;align-items:center;border:var(--line-thin);background:var(--surface-color);margin-block:1.5rem;min-width:0}
+.page-stories #field-notes .editorial-lead>div{min-width:0;overflow-wrap:anywhere}
+.page-stories #field-notes .editorial-lead figure{min-width:0;margin:0}
+.page-stories #field-notes .editorial-lead img{display:block;width:100%;height:auto}
+.page-stories #field-notes .editorial-lead figcaption{font-size:1rem;line-height:1.6;margin-top:.65rem}
+.page-stories #field-notes .editorial-card{border:var(--line-thin);background:var(--surface-color);min-width:0;overflow-wrap:anywhere}
+.page-stories #field-notes .story-copy p{margin-block-start:.65rem}
+@media(max-width:56rem){.page-stories #field-notes .editorial-lead{grid-template-columns:minmax(0,1fr)}}
+.made-sick-site.page-stories #page-title{font-size:clamp(2rem,3vw,3rem);line-height:1.15}
+.made-sick-site.page-stories #stories-main>.system>p:not(.eyebrow){font-size:1.25rem;line-height:1.7}

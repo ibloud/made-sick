@@ -90,3 +90,9 @@ For every visual, content, directory, navigation or participant-facing change:
 6. Physical iPad/Safari/VoiceOver acceptance is voluntary public-participant testing unless the applicable project governance requires otherwise; do not ask the owner to certify testing they did not perform.
 
 This procedure supplements, and does not override, repository governance, privacy, rights, security, or release holds.
+
+## Editorial discovery (owner direction, 30 December 2026)
+Stories and Field Notes share one canonical editorial hub at stories.html. Keep
+one Explore navigation entry, separate owned editorial from linked historical
+stories on that page, and preserve article URLs, RSS, search and legacy
+field-notes.html redirect. Follow the brand guidelines for page rhythm and art.

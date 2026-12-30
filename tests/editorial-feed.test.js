@@ -36,11 +36,11 @@ test('independent creator case study is an original discoverable field note, not
   assert.match(doc.querySelector('#participation').parentElement.textContent,/playtesting stay free/);
   assert.match(doc.body.textContent,/not an activated payment system/);
   assert.match(doc.body.textContent,/AI-assisted research and writing/);
-  for(const pathname of ['field-notes.html','sitemap.xml','feed.xml']) assert.ok(fs.readFileSync(path.join(root,pathname),'utf8').includes(file),pathname);
+  for(const pathname of ['stories.html','sitemap.xml','feed.xml']) assert.ok(fs.readFileSync(path.join(root,pathname),'utf8').includes(file),pathname);
 });
 
 test('Excellence editor review links are visible without announcing unpublished drafts', () => {
- const index=new JSDOM(fs.readFileSync(path.join(root,'field-notes.html'),'utf8')).window.document;
+ const index=new JSDOM(fs.readFileSync(path.join(root,'stories.html'),'utf8')).window.document;
  const finder=new JSDOM(fs.readFileSync(path.join(root,'search.html'),'utf8')).window.document;
  for(const file of ['field-notes-excellence-after-the-lesson.html','field-notes-excellence-program-lessons.html']){
    const article=new JSDOM(fs.readFileSync(path.join(root,file),'utf8')).window.document;
