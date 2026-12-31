@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<link rel="stylesheet" href="styles.css?v=20261230-editorial-hub-v1">
+<link rel="stylesheet" href="styles.css?v=20261231-perspectives-v1">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 
@@ -11,16 +11,16 @@
 
 
 <link rel="canonical" href="https://made-sick.org/story-finder.html">
-<meta name="description" content="Search public AT Protocol posts by topic, linked article, or author archive without signing in or uploading an archive.">
+<meta name="description" content="Search public AT Protocol posts or record public human perspectives as local, attributable references without signing in.">
 <meta property="og:title" content="Story Finder — Made Sick">
-<meta property="og:description" content="Search public AT Protocol posts by topic, linked article, or author archive without signing in or uploading an archive.">
+<meta property="og:description" content="Search public AT Protocol posts or record public human perspectives as local, attributable references without signing in.">
 <meta property="og:url" content="https://made-sick.org/story-finder.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Made Sick">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Story Finder — Made Sick">
-<meta name="twitter:description" content="Search public AT Protocol posts by topic, linked article, or author archive without signing in or uploading an archive.">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Story Finder — Made Sick", "url": "https://made-sick.org/story-finder.html", "description": "Search public AT Protocol posts by topic, linked article, or author archive without signing in or uploading an archive."}</script>
+<meta name="twitter:description" content="Search public AT Protocol posts or record public human perspectives as local, attributable references without signing in.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Story Finder — Made Sick", "url": "https://made-sick.org/story-finder.html", "description": "Search public AT Protocol posts or record public human perspectives as local, attributable references without signing in."}</script>
 
 <script type="application/ld+json" id="site-breadcrumbs">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Made Sick","item":"https://made-sick.org/"},{"@type":"ListItem","position":2,"name":"Story Finder","item":"https://made-sick.org/story-finder.html"}]}</script>
 </head>
@@ -31,10 +31,10 @@
 <section class="hero">
 <p class="eyebrow">Public archive · device-local review</p>
 <h1>Find the story in your feed.</h1>
-<p class="lede">Story Finder retrieves public AT Protocol posts from an author’s archive or searches the public Bluesky index. Explore a conversation or listen to new public posts in real time. It is designed for people who use social media as a diary, notebook, or distributed story archive.</p>
+<p class="lede">Story Finder retrieves public AT Protocol posts from an author’s archive or searches the public Bluesky index. Explore a conversation, listen to new public posts in real time, or assemble public source references for a research brief. It is designed for people who use social media as a diary, notebook, or distributed story archive.</p>
 <p class="notice"><strong>Privacy boundary:</strong> no password, Bluesky sign-in, DMs, likes, private data, analytics, or server-side archive. Your searches use the selected public-data provider; selections stay in this tab. No query or result is stored by Made Sick. A public post is never added to Made Sick without human review and consent.</p>
 </section>
-<nav aria-label="Story Finder modes" class="actions"><a class="button" href="#network-search">Network search</a><a class="button button-secondary" href="#finder">Author archive</a><a class="button button-secondary" href="#thread-title">Conversation</a><a class="button button-secondary" href="#jetstream">Live discovery</a></nav>
+<nav aria-label="Story Finder modes" class="actions"><a class="button" href="#network-search">Network search</a><a class="button button-secondary" href="#finder">Author archive</a><a class="button button-secondary" href="#thread-title">Conversation</a><a class="button button-secondary" href="#jetstream">Live discovery</a><a class="button button-secondary" href="#human-perspectives">Human perspectives</a></nav>
 <section class="panel" id="network-search" aria-labelledby="network-title">
 <p class="eyebrow">Historical discovery · public index</p>
 <h2 id="network-title">Search across public posts</h2>
@@ -55,6 +55,34 @@
 <div class="actions"><button type="button" class="secondary" id="network-export" disabled>Export selected source references</button></div>
 <p class="ledger-note">Select only the references you need. Exports contain source links, dates, identifiers and retrieval time, not other authors’ text. Public discovery does not establish permission to republish or enroll anyone.</p>
 <div class="results" id="network-results"></div>
+</section>
+<section class="panel" id="human-perspectives" aria-labelledby="perspectives-title">
+<p class="eyebrow">Manual research · source cards</p>
+<h2 id="perspectives-title">Human voices, real sources</h2>
+<p>Building a book pitch, checking a receipt, or comparing lived experience with professional guidance? Open a public source yourself, then record what you can substantiate. A byline is not proof that a human wrote the content, and a personal account is not proof of a general claim.</p>
+<p class="notice"><strong>Local and link-first:</strong> this form does not search Quora or fetch any site. Enter publicly accessible original links only, not private messages, health records, access tokens, or copied answers. Use <a href="https://help.quora.com/hc/en-us/articles/360000470206-What-is-Quora-s-policy-on-plagiarism-and-attribution" target="_blank" rel="noopener noreferrer">Quora’s attribution guidance</a> when referencing its answers. Opening a link visits that external service; adding a card does not.</p>
+<noscript><p>Enable JavaScript to assemble and export local reference cards. You can still open the original sources yourself.</p></noscript>
+<form id="perspectives-form" autocomplete="off">
+<label>Original public source URL<span>Use the HTTPS permalink, not a private share link.</span><input id="perspective-url" type="text" inputmode="url" maxlength="2048" required placeholder="https://example.org/original"></label>
+<label>Title or short identifying label<input id="perspective-title" type="text" maxlength="200" required></label>
+<div class="row">
+<label>Public byline or organization<span>As displayed at the source. Leave blank if unknown.</span><input id="perspective-author" type="text" maxlength="160"></label>
+<label>Published date (optional)<span>Leave unknown dates blank.</span><input id="perspective-date" type="date"></label>
+<label>Last opened date (optional)<span>When you personally read the source.</span><input id="perspective-read" type="date"></label>
+</div>
+<div class="row">
+<label>Kind of perspective<span>What does the source actually offer?</span><select id="perspective-kind"><option value="unclassified">Not yet classified</option><option value="firsthand">Firsthand account</option><option value="expert-opinion">Professional or expert opinion</option><option value="reported">Reported account</option><option value="primary-record">Primary record or official guidance</option><option value="other">Other</option></select></label>
+<label>Authorship evidence<span>Unknown is the default.</span><select id="perspective-authorship"><option value="unknown">Unknown / not verified</option><option value="human-claimed">Human authorship claimed by source</option><option value="machine-disclosed">AI use disclosed by source</option><option value="mixed">Mixed or uncertain</option></select></label>
+<label>Review status<span>Your assessment, not a trust badge.</span><select id="perspective-review"><option value="not-reviewed">Not yet reviewed</option><option value="source-read">Original source read</option><option value="corroboration-needed">Needs corroboration</option><option value="comparison-complete">Compared with supporting source</option><option value="disputed">Disputed or conflicting</option><option value="unavailable">Source unavailable</option></select></label>
+</div>
+<label>Corroborating public link (optional)<span>Prefer an independent primary record. It may support or contradict the claim.</span><input id="perspective-evidence" type="text" inputmode="url" maxlength="2048"></label>
+<label>Your own research note (optional)<span>What does this add to the pitch or evidence trail? Use your own words; no copied posts, private information or unsupported claims.</span><input id="perspective-note" type="text" maxlength="500"></label>
+<div class="actions"><button id="perspectives-add" type="submit">Add card</button><button type="button" id="perspectives-clear" class="secondary">Clear cards</button></div>
+<p id="perspectives-status" class="status" role="status" aria-live="polite">No references added yet.</p>
+</form>
+<div id="perspectives-results" class="results"><p class="empty">Add a public link to begin.</p></div>
+<div class="actions"><button type="button" id="perspectives-export" class="secondary" disabled>Export cards</button></div>
+<p class="ledger-note">The JSON file contains the cards you explicitly added, including any research notes, and is downloaded to your device. Give it to PIXIE or a human reviewer only if you choose. This is a review handoff, not automatic import, publication, creator enrollment or consent to reproduce source text. Closing or clearing this tab removes its cards; exported files remain.</p>
 </section>
 <section class="panel" id="finder" aria-labelledby="finder-title">
 <p class="eyebrow">Step 1 · choose an archive</p><h2 id="finder-title">Load public posts</h2>
@@ -258,6 +286,7 @@ $("thread-form").addEventListener("submit",async event=>{
 <script src="navigation.js" defer></script>
 <script src="story-network.js?v=1" defer></script>
 <script src="story-jetstream-ui.js?v=1" defer></script>
+<script src="human-perspectives.js?v=1" defer></script>
 
 </body>
 </html>

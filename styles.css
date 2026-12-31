@@ -1890,3 +1890,15 @@ html.field-notes-document { color-scheme: light dark; background: #f4ebdd; }
 @media(max-width:56rem){.page-stories #field-notes .editorial-lead{grid-template-columns:minmax(0,1fr)}}
 .made-sick-site.page-stories #page-title{font-size:clamp(2rem,3vw,3rem);line-height:1.15}
 .made-sick-site.page-stories #stories-main>.system>p:not(.eyebrow){font-size:1.25rem;line-height:1.7}
+
+/* Manual source cards: remain within the existing Finder shell at enlarged text. */
+.page-story-finder #human-perspectives form,
+.page-story-finder #human-perspectives .results{grid-template-columns:minmax(0,1fr)}
+.page-story-finder #human-perspectives :is(label,article,.actions,.post-links){min-width:0;overflow-wrap:anywhere}
+.page-story-finder #human-perspectives select{display:block;width:100%;min-width:0}
+.page-story-finder #human-perspectives button{min-width:0;max-width:100%;overflow-wrap:anywhere}
+@media(max-width:600px){
+ .page-story-finder #human-perspectives{padding:clamp(.5rem,2.25vw,1rem)}
+ .page-story-finder #human-perspectives :is(.post,.notice,.empty){padding:.45rem}
+ .page-story-finder #human-perspectives button{padding:.5rem;flex-basis:100%}
+}

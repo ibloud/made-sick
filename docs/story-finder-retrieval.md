@@ -186,3 +186,30 @@ record does not establish deletion from pckt or other copies. No synchronization
 publication or automatic refresh is introduced. New tests cover identity and
 publication links, format/byte limits, exact-URI mismatch, unsafe endpoints,
 cursors, cancellation, HTTP errors and reciprocal publication checks.
+
+## Human perspectives — manual reference review
+
+Separate from the four AT Protocol retrieval modes, this form accepts original
+public HTTPS links. No scraper, search API, login, proxy, provider connection,
+content copy, persistent storage or background request is added. Public bylines
+and dates are user-entered, not verified by the application. Authorship defaults
+to unknown; even a source's claim of human authorship is not verification.
+Quora's public indexing is incomplete and direct retrieval was blocked in
+testing; do not bypass its access controls. Record publicly accessible references
+after opening them independently, including supporting or conflicting primary
+records. A source that cannot be read remains unavailable, not corroborated.
+
+The separate `made-sick.human-perspectives/v1` JSON export contains selected
+visitor-added cards, original source URL and optional independent evidence URL,
+public title/byline, publication/read dates (null when unknown), manual
+classification and review status, optional original research note, and local
+created/updated timestamps. It is a human/PIXIE review handoff, not an import
+contract or shared storage. The user chooses whether to share the file.
+No source passage, private contact or credential is required. Export and clear
+do not affect external records, and clear cannot recall an exported file.
+
+Pilot method: for a memoir pitch, compare a firsthand author account against an
+official literary agency submission page; note the specific decision it informs
+(e.g., sample-page requirement), classify the evidence and retain original links.
+Do not claim that an agency endorses the manuscript or that forum anecdotes prove
+market demand. No private memoir content or real account data is committed.
