@@ -27,6 +27,10 @@ Creators should be able to see what is indexed, correct inaccurate fields, revok
 
 Only when a visitor selects Search network does the browser send their search terms, optional public URL, author, date filters and request connection data to the public Bluesky index at `https://api.bsky.app/xrpc/app.bsky.feed.searchPosts`. No sign-in, credentials, private records or site-side storage are used. The source provider is separate and follows its [privacy policy](https://bsky.social/about/support/privacy-policy); public results do not make queries private. Do not enter secrets or sensitive details. Results and selections stay in memory in the current tab and can be cleared. Only explicitly chosen source references (links, AT URI, CID, source author identifiers, post date and retrieval time) are exported to the visitor's device; no post text is included in the network reference export. Exported files and provider logs are not recalled by clearing a tab. Unavailable, blocked and provider-restricted results are not displayed. The external index is neither a complete historical archive nor consent to publish or enroll anyone.
 
+## Human perspectives references
+
+Manual cards contain only visitor-entered public links, displayed bylines, dates, review classifications, optional supporting links and original research notes. Adding, editing, removing or clearing cards makes no external request and uses no browser persistence, analytics or backend. Opening a source explicitly visits the external site. Export downloads a separate reference packet including optional notes; it is never automatically uploaded to PIXIE, published, or used for enrollment or model training. Do not enter private records, copied answers or secrets. Clear or close the tab to remove the cards; independently delete exported copies. Authorship and authority are not authenticated.
+
 ## Important distinction
 
 End-to-end encrypted messaging protects message content in transit and from service access as designed; it does not eliminate all metadata, device-security, impersonation, harassment, or recipient-sharing risks.

@@ -112,11 +112,11 @@ test('five page cap; recurrent cursor is fail-closed and does not mutate retaine
   assert.match(doc.getElementById('network-status').textContent,/Session limit reached/);
  }finally{dom.window.close()}
 });
-test('four separate modes and single shared stylesheet; live panel script is actually loaded',()=>{
+test('five separate modes and single shared stylesheet; live panel script is actually loaded',()=>{
  const {window}=new JSDOM(html);
  try{const doc=window.document;
   const nav=doc.querySelector('nav[aria-label="Story Finder modes"]');
-  assert.deepEqual([...nav.querySelectorAll('a')].map(a=>a.hash),['#network-search','#finder','#thread-title','#jetstream']);
+  assert.deepEqual([...nav.querySelectorAll('a')].map(a=>a.hash),['#network-search','#finder','#thread-title','#jetstream','#human-perspectives']);
   assert.equal(doc.querySelectorAll('link[rel="stylesheet"]').length,1);
   assert.ok(doc.querySelector('script[src^="story-network.js"]'));
   assert.ok(doc.querySelector('script[src^="story-jetstream-ui.js"]'));
