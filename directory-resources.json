@@ -1980,6 +1980,68 @@
           "label": "Submission rights and terms"
         }
       ]
+    },
+    {
+      "id": "solutions-journalism-network",
+      "name": "Solutions Journalism Network",
+      "kind": "resource",
+      "recordType": "resource",
+      "description": "The founder identifies Solutions Journalism Network as the original inspiration for Made Sick's journalism program. The network offers evidence-led reporting instruction, a searchable Story Tracker, and professional learning resources.",
+      "url": "https://www.solutionsjournalism.org/",
+      "evidenceUrl": "https://www.solutionsjournalism.org/learning-lab/toolkits-guides/curriculum-builder/essentials-teaching-solutions-journalism/4-pillars",
+      "tags": [
+        "journalism",
+        "creative education",
+        "solutions journalism",
+        "reporting",
+        "editorial ethics"
+      ],
+      "jurisdiction": "International journalism education",
+      "location": "Online",
+      "reviewedOn": "2026-12-31",
+      "verification": "Official program, teaching framework, Story Tracker and submission guidance reviewed. Founder-reported inspiration; no independent publication, course completion, accreditation or outcome verified.",
+      "relationship": "Independent educational inspiration and resource; no partnership, accreditation or endorsement established with Loptr Lab.",
+      "fees": "Public teaching materials and Story Tracker are available to browse; verify any individual course, event or publication costs with the provider.",
+      "availability": "January 12, 2027 introductory webinar is listed; check registration and time with the provider. Submission and acceptance are separate decisions.",
+      "accessibility": "Public pages reviewed; event captioning and native assistive technology not independently tested.",
+      "practicalAction": "Learn the four pillars; find an example in the Story Tracker; report, verify and seek responses; publish after editorial review; then independently submit eligible published work to the Tracker for review with the necessary rights and permissions.",
+      "actionLabel": "Explore Solutions Journalism Network",
+      "additionalLinks": [
+        {
+          "url": "https://storytracker.solutionsjournalism.org/",
+          "label": "Search the Story Tracker"
+        },
+        {
+          "url": "https://www.solutionsjournalism.org/learning-lab/toolkits-guides/curriculum-builder/essentials-teaching-solutions-journalism/4-pillars",
+          "label": "Learn the four pillars"
+        },
+        {
+          "url": "https://www.solutionsjournalism.org/events/intro-012027",
+          "label": "Intro webinar · January 12, 2027"
+        },
+        {
+          "url": "https://www.solutionsjournalism.org/what-you-can-do/teach",
+          "label": "Educator resources"
+        },
+        {
+          "url": "https://www.solutionsjournalism.org/learning-lab/toolkits-guides/solutions-journalism-curriculum-builder/resources-teaching-solutions",
+          "label": "Published student work and Tracker submission guidance"
+        },
+        {
+          "url": "https://www.solutionsjournalism.org/what-you-can-do/pitch-your-story",
+          "label": "Pitch directory"
+        },
+        {
+          "url": "journalism.html#hearing-access-lab",
+          "label": "Made Sick reporting lab"
+        }
+      ],
+      "detailLinks": [
+        {
+          "url": "https://www.solutionsjournalism.org/?pu=submit-story-popup",
+          "label": "Independent Story Tracker submission entry (verify form availability)"
+        }
+      ]
     }
   ]
 }
